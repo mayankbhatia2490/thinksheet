@@ -8,7 +8,7 @@ practice/*.db.*
 practice/*.bak
 practice/backups/
 # Generated files
-new_sheets/
+# (new_sheets/ is kept in the repo)
 __pycache__/
 *.pyc
 *.log
