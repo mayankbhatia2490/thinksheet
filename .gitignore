@@ -1,0 +1,15 @@
+# Downloaded Logiqids material: not ours, never upload
+pdfs/
+corpus.json
+history.json
+# Children's answers, PINs and family code
+practice/*.db
+practice/*.db.*
+practice/*.bak
+practice/backups/
+# Generated files
+new_sheets/
+__pycache__/
+*.pyc
+*.log
+.env

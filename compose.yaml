@@ -1,0 +1,18 @@
+# ThinkSheet on a Synology NAS: Container Manager > Project > Create, pointing at the folder holding this file.
+# Needs next to it: practice/ (with progress.db), generator/, assets/
+services:
+  thinksheet:
+    image: python:3.12-slim
+    container_name: thinksheet
+    ports: ["8011:8000"]    # Portainer already uses 8000 on this NAS
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      TZ: "<+04>-4"           # UAE time, for daily backups and streaks
+      PYTHONDONTWRITEBYTECODE: "1"
+    working_dir: /app/practice
+    volumes:
+      - ./practice:/app/practice
+      - ./generator:/app/generator
+      - ./assets:/app/assets
+    command: sh -c "pip install -q reportlab==5.1.0 pillow==12.3.0 pymupdf==2.0 && exec python -u server.py"
