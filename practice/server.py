@@ -22,7 +22,7 @@ cache = {}
 sheet_lock, login_lock, setup_lock = threading.Lock(), threading.Lock(), threading.Lock()
 ready = set()  # database files this process has already set up
 GUESS_MS = 4000  # a wrong answer tapped faster than this was most likely a guess
-LIMIT = {1: 30, 2: 40, 3: 60, 4: 75, 5: 90}  # seconds on the question clock: a nudge only, being quick earns nothing and running out costs nothing
+LIMIT = {0: 45, 1: 30, 2: 40, 3: 60, 4: 75, 5: 90}  # seconds on the question clock: a nudge only, being quick earns nothing and running out costs nothing
 
 
 def db():
@@ -60,7 +60,7 @@ def backup():
     except (OSError, sqlite3.Error): traceback.print_exc()  # a failed copy must not stop the child's answer
 
 
-def levels(age): return [1, 2, 3] if age <= 7 else [3, 4, 5]  # which difficulty levels each age may open
+def levels(age): return [0, 1, 2, 3] if age <= 5 else [1, 2, 3] if age <= 7 else [3, 4, 5]  # which difficulty levels each age may open; 0 is the picture-first level for 4 and 5
 
 
 def starts_of(name):
@@ -301,7 +301,7 @@ def review(kid):
     if len(wrong) >= 6:
         top = max(range(4), key=lambda k: sum(r[7] == k for r in wrong)); share = sum(r[7] == top for r in wrong) / len(wrong)
         if share >= .5: ins.append({'icon': '🎯', 'text': f"{round(100 * share)}% of the wrong answers are option {L[top]}). That looks like guessing a favourite letter rather than working it out."})
-    for lv in range(1, 6):
+    for lv in range(0, 6):
         rs = [r for r in rows if r[3] == lv]
         if not rs: continue
         acc, t = round(100 * sum(r[8] for r in rs) / len(rs)), secs(rs)
@@ -627,7 +627,7 @@ function quiz(names){m.innerHTML='';const c=E('div','card');c.append(E('h2','','
  go.onclick=async()=>{const answers={};QUIZ.forEach(([k],i)=>answers[k]=+sel[i].value);const x=await post('/api/placement',{name:who.value,answers});out.innerHTML='';
   if(x.error){out.append(E('p','err',x.error));return}
   out.append(E('h3','','Starting levels for '+who.value));Object.entries(x.start).forEach(([k,v])=>out.append(E('p','',k+': Level '+v)));
-  if(x.age<=5)out.append(E('p','','Ages 4 and 5: sit beside your child. Level 1 is made for about ages 6 and 7, and the Read to me button reads each question aloud. Easier picture-only questions are not built yet.'))};
+  if(x.age<=5)out.append(E('p','','Ages 4 and 5: sit beside your child. Level 0 is made for this age: short questions, mostly pictures. Verbal and Feelings still need a grown-up to read, and the Read to me button reads each question aloud.'))};
  const back=E('button','','Back');back.onclick=loginPage;c.append(go,out,back);m.append(c)}
 async function family(){const all=await api('/api/family-report');m.innerHTML='';const c=E('div','card scroll');c.append(E('h2','','Compare the children'),
   table(['Skill',...all.map(k=>`${k.name} (${k.age})`)],[...new Set(all.flatMap(k=>k.skills.map(x=>x.skill)))].map(s=>[LOOK[s][1],...all.map(k=>{const x=k.skills.find(y=>y.skill==s);return!x||!x.answers?'Not tried':x.answers<10?`Too few answers (${x.answers})`:`Level ${x.level}: ${x.pct}% right`})])),
@@ -700,7 +700,7 @@ async function home(){P=await api('/api/progress');m.innerHTML='';
  c.append(E('br'));c.append(E('b','','Pick a skill'));const r1=E('div','row');
  [['Numerical Ability','🔢 Numbers'],['Analytical Thinking','🧩 Thinking'],['Visual','👁 Visual'],['Verbal','🗣 Verbal'],['Memory & Concentration','🧠 Memory & Focus'],['Mixed','⭐ Mixed'],['Feelings & Friends','💛 Feelings']].forEach(([k,l])=>{const b=E('button',S.skill==k?'sel':'',l);b.onclick=()=>{S.skill=k;if(k=='Feelings & Friends'&&S.level>3)S.level=P.levels[0];S.num=P.next[k+'|'+S.level]||1;home2()};r1.append(b)});
  c.append(r1);c.append(E('br'));c.append(E('b','','Level'));const r2=E('div','row');
- [[1,'1 · Easy'],[2,'2 · Medium'],[3,'3 · Hard'],[4,'4 · Challenge'],[5,'5 · Genius']].filter(([k])=>P.levels.includes(k)&&k<=(S.skill=='Feelings & Friends'?3:5)).forEach(([k,l])=>{const b=E('button',S.level==k?'sel':'',l);b.onclick=()=>{S.level=k;S.num=P.next[S.skill+'|'+k]||1;home2()};r2.append(b)});
+ [[0,'0 · Little'],[1,'1 · Easy'],[2,'2 · Medium'],[3,'3 · Hard'],[4,'4 · Challenge'],[5,'5 · Genius']].filter(([k])=>P.levels.includes(k)&&k<=(S.skill=='Feelings & Friends'?3:5)).forEach(([k,l])=>{const b=E('button',S.level==k?'sel':'',l);b.onclick=()=>{S.level=k;S.num=P.next[S.skill+'|'+k]||1;home2()};r2.append(b)});
  c.append(r2);c.append(E('br'));c.append(starMap());
  c.append(E('br'));c.append(E('br'));const r3=E('div','row');[['practice','✏️ Practice (answers shown)'],['test','📝 Test (score at the end)']].forEach(([k,l])=>{const b=E('button',S.mode==k?'sel':'',l);b.onclick=()=>{S.mode=k;home()};r3.append(b)});c.append(r3);
  c.append(E('br'));const go=E('button','pri',S.mode=='test'?'Start test ▶':'Start sheet ▶');go.onclick=()=>{S.journey=false;start()};c.append(go);m.append(c)}
@@ -744,7 +744,7 @@ function memorise(q){clearInterval(st.iv);m.innerHTML='';const c=E('div','card')
 function show(){const q=st.qs[st.i];if(q.flash&&!st.seen){memorise(q);return}st.seen=false;clearInterval(st.iv);m.innerHTML='';
  st.stones=stones();st.total=E('p','total',st.fix?'Puzzles you missed before, with new numbers. No clock, no points. Have another go!':'Sheet time '+mmss(st.spent));m.append(st.stones,st.total);
  const c=E('div','card'),top=E('div','top'),words=E('div'),clock=st.fix?null:clockBox();words.append(E('h3','',`Question ${st.i+1} of ${st.qs.length}`));
- const t=E('p','');t.style.fontWeight=700;q.text.split('\n').forEach((l,k)=>{if(k)t.append(E('br'));t.append(k&&q.skill=='Memory & Concentration'?E('span','big',l):document.createTextNode(l))});words.append(t);if(window.speechSynthesis&&q.skill!='Memory & Concentration'){const sp=E('button','','🔊 Read to me');sp.onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(q.text.replace(/_+/g,' blank ')+'. '+q.opts.map((o,i)=>o.text?'ABCDEF'[i]+'. '+o.text+'.':'').join(' ')))};words.append(sp)}top.append(words);if(clock)top.append(clock);c.append(top);
+ const t=E('p','');t.style.fontWeight=700;q.text.split('\n').forEach((l,k)=>{if(k)t.append(E('br'));t.append(k&&q.skill=='Memory & Concentration'?E('span','big',l):document.createTextNode(l))});words.append(t);if(window.speechSynthesis&&q.skill!='Memory & Concentration'){const sp=E('button','','🔊 Read to me');sp.onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(q.text.replace(/_+/g,' blank ').replace(/([^.?!])$/,'$1.')+' '+q.opts.map((o,i)=>o.text?'ABCDEF'[i]+'. '+o.text+'.':'').join(' ')))};words.append(sp)}top.append(words);if(clock)top.append(clock);c.append(top);
  if(q.fig){const im=E('img','fig');im.src=q.fig;im.alt='Picture for this question';c.append(im)}
  const sheet=st,begin=()=>{sheet.t0=Date.now();clock?.run()};
  if(q.typein){const i=field('Type your answer','text');i.inputMode='numeric';i.style.fontSize='24px';i.style.width='280px';

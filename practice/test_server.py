@@ -228,7 +228,7 @@ low = {k: 0 for k in top}
 assert set(server.placement(8, low).values()) == {3}, 'lowest answers stay at the age start'
 up = server.placement(8, top)
 assert up['Verbal'] == up['Visual'] == 4 and up['Feelings & Friends'] == 3, up  # at most one level up; Feelings & Friends tops out at 3
-assert max(server.placement(6, top).values()) == 2 and max(server.placement(5, top).values()) == 1, 'ages 4-5 are never lifted'
+assert max(server.placement(6, top).values()) == 2 and max(server.placement(5, top).values()) == 0, 'ages 4-5 are never lifted'
 assert server.placement(8, {**top, 'reading': 0})['Verbal'] == 3 and server.placement(8, {**top, 'focus': 0})['Visual'] == 3
 try: server.placement(8, {**top, 'reading': 9}); raise SystemExit('bad answer accepted')
 except ValueError: pass
@@ -243,4 +243,18 @@ seen = {(q.text, tuple(map(str, q.opts))) for n in range(1, 61) for q in ms.buil
 assert len(seen) == 600, len(seen)
 fs, rng, lv = ms.plan('Verbal', 2, 1)
 assert [q.text for q in ms.build('Verbal', 2, 1)] == [ms.make(f, rng, lv).text for f in fs], 'sheet 2 must stay as the children saw it'
+
+# Level 0 (ages 4-5): only for the little ones, short, no repeats on a sheet, Fix-it variants work, older children are unchanged
+assert server.levels(4) == [0, 1, 2, 3] and server.levels(5) == [0, 1, 2, 3] and server.levels(6) == [1, 2, 3] and server.levels(9) == [3, 4, 5]
+server.add_kid('Tiny', 4, '4444'); server.add_kid('Bigger', 9, '4444')
+assert all(x['level'] == 0 for x in server.progress('Tiny', 4)['skills'])
+assert server.allowed('Tiny', 4, 'Visual', 0) and not server.allowed('Bigger', 9, 'Visual', 0) and not server.allowed('Viaansh', 6, 'Visual', 0)
+for sk in ['Numerical Ability', 'Analytical Thinking', 'Visual', 'Memory & Concentration', 'Verbal', 'Feelings & Friends', 'Mixed']:
+    for n in (1, 2, 30):
+        qs = ms.build(sk, n, 0)
+        assert len(qs) == 10 and len({ms._key(q) for q in qs}) == 10, (sk, n)
+        assert max(len(q.text.split()) for q in qs) <= (23 if sk == 'Feelings & Friends' else 12), (sk, n)
+    assert ms.variant(sk, 1, 0, 3, 1).opts
+print('level 0 checks passed')
+c.close()
 print('all checks passed')

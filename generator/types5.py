@@ -361,7 +361,7 @@ def m_colours(rng, lv):
 
 
 # ---------- Concentration: everything stays on screen ----------
-ALIKE = [('🐟', '🐠'), ('🍎', '🍅'), ('🌕', '🌝'), ('🐱', '🐯'), ('🌲', '🌳'), ('⭐', '🌟')]
+ALIKE = [('🐟', '🐢'), ('🍎', '🍌'), ('🌙', '⭐'), ('🐱', '🐶'), ('🌲', '🌸'), ('🚗', '🚌')]  # clearly different pairs: 6-year-olds miscounted look-alikes
 
 
 def c_count(rng, lv):

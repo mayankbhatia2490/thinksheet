@@ -43,7 +43,23 @@ function finish(box) {
   d.append(el('div', 'big', `${n} of ${set.length} right`),
     el('p', '', n === set.length ? 'All three. In the full app, a missed puzzle comes back later with new numbers, so a child cannot just remember the old answer.' : 'In the full app, the ones you missed come back on another day with new numbers. That is the second chance round.'));
   const row = el('div', 'row'), again = el('button', 'btn alt', 'Try three more'), join = el('a', 'btn', 'Get early access');
-  again.type = 'button'; again.onclick = newSet; join.href = '#join'; row.append(again, join); d.append(row); box.append(d);
+  again.type = 'button'; again.onclick = newSet; join.href = '#join'; row.append(again, join); d.append(row);
+  // Feedback: one tap, no name or email. Sent only if FORM_ENDPOINT is set; otherwise it says nothing was saved.
+  const q = el('p', 'note', 'How were these puzzles for your child?'), fr = el('div', 'row'), thanks = el('p', 'note', '');
+  thanks.setAttribute('role', 'status');
+  [['easy', 'Too easy'], ['right', 'Just right'], ['hard', 'Too hard']].forEach(([v, t]) => {
+    const b = el('button', 'btn alt', t); b.type = 'button';
+    b.onclick = async () => {
+      fr.querySelectorAll('button').forEach(x => x.disabled = true);
+      if (!window.FORM_ENDPOINT) { thanks.textContent = 'Thank you. Feedback is not switched on yet, so nothing was saved.'; return; }
+      try {
+        const r = await fetch(window.FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({feedback: v, band, right: n, of: set.length})});
+        if (!r.ok) throw 0; thanks.textContent = 'Thank you. That helps us set the right level.';
+      } catch { thanks.textContent = 'That did not go through. Please try again later.'; fr.querySelectorAll('button').forEach(x => x.disabled = false); }
+    };
+    fr.append(b);
+  });
+  d.append(q, fr, thanks); box.append(d);
 }
 
 fetch('demo.json').then(r => r.json()).then(d => { bank = d; newSet(); })

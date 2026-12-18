@@ -15,7 +15,7 @@ checked = collections.Counter()
 
 fails, warns, total, seen = [], [], 0, collections.defaultdict(list)
 for sk in SKILLS:
-    for lv in range(1, 4 if sk == 'Feelings & Friends' else 6):
+    for lv in range(0, 4 if sk == 'Feelings & Friends' else 6):
         for num in range(1, 61):
             try: fs, _, _ = M.plan(sk, num, lv); qs = M.build(sk, num, lv)
             except Exception as e: fails.append(f'{sk} L{lv} #{num}: {type(e).__name__} {str(e)[:60]}'); continue

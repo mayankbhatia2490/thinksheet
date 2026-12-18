@@ -674,6 +674,20 @@ NOT_TYPED = {'Greatest', 'Odd', 'Equiv', 'Missing', 'Same'}  # the options are t
 EQ = 'Feelings & Friends'
 
 
+def _zero(skill, rng):
+    """Ten makers for a 4-5 year old: a question is at most about 10 words and the work is in the pictures.
+    shortcut: Verbal and Feelings still need a grown-up to read the words (the Read to me button helps), and their small banks repeat across sheets."""
+    import types2 as t, types4, types5 as t5
+    Z = {'Numerical Ability': [n_objects, n_objects, n_dice, t.n_more, n_odd],
+         'Analytical Thinking': [t.a_pic_seq, t.a_pic_seq, t.v_odd_pic, a_seq],
+         'Visual': [v_count, t.v_count_pics, t.v_odd_pic, t.v_shadow, t.v_hidden],
+         'Memory & Concentration': [t5.m_gone, t5.m_place, t5.m_after, t5.m_number, t5.m_colours],
+         'Verbal': [t5.w_rhyme, t5.w_odd, t5.w_abc],
+         EQ: [types4.e_feeling, types4.e_response]}
+    pool = list(dict.fromkeys(f for k, v in Z.items() if k != EQ for f in v)) if skill == 'Mixed' else Z[skill]
+    return rng.sample(pool, 10) if len(pool) >= 10 else rng.choices(pool, k=10)
+
+
 def plan(skill, num, lv):
     """The ten question makers of a sheet, in order, the random source they share, and the level they build at."""
     import types3, types5
@@ -682,7 +696,8 @@ def plan(skill, num, lv):
     if eq: lv = min(lv, 3)  # Feelings & Friends has three levels
     rng = random.Random(f"{skill}-{num}-{lv}-v3")
     pl_ = pools()
-    if eq: import types4; fs = list(types4.POOL); rng.shuffle(fs)
+    if lv == 0: fs = _zero(skill, rng)  # Level 0, ages 4-5: only short, picture-first makers (see make(): they build at level 1 settings)
+    elif eq: import types4; fs = list(types4.POOL); rng.shuffle(fs)
     elif own: fs = rng.sample(types5.POOLS[skill], 10)
     else:
         pool = list(dict.fromkeys(f for v in pl_.values() for f in v)) if skill == 'Mixed' else list(dict.fromkeys(pl_[skill]))
@@ -697,6 +712,7 @@ def plan(skill, num, lv):
 def make(f, rng, lv):
     """One question from maker f, labelled with its kind."""
     import types2 as t, types3, types4, types5
+    lv = max(lv, 1)  # level 0 builds with the level 1 settings
     q, target = None, rng.randrange(4)  # the right answer's "centrality" is drawn at random so the options never give it away
     for _ in range(16):
         try: cand = f(rng, lv if f.__module__ in ('types3', 'types5') else min(lv, 3))
@@ -737,7 +753,13 @@ def _verbal1(num):
 def build(skill, num, lv):
     if skill == 'Verbal' and lv == 1 and V1_KEPT < num <= 60: return list(_verbal1(num))
     fs, rng, lv = plan(skill, num, lv)
-    return [make(f, rng, lv) for f in fs]
+    qs = [make(f, rng, lv) for f in fs]
+    if lv == 0:  # a small pool may draw the same question twice on one sheet: redraw
+        for i, f in enumerate(fs):
+            for j in range(8):
+                if _key(qs[i]) not in {_key(x) for x in qs[:i]}: break
+                qs[i] = make(f, random.Random(f"{skill}-{num}-0-{i}-uniq{j}"), lv)
+    return qs
 
 
 def variant(skill, num, lv, qi, v):
