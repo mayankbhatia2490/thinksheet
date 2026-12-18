@@ -226,16 +226,22 @@ def v_path(rng, lv):
 def v_odd_pic(rng, lv):
     pairs = [(LAND, SEA, 'land animals', 'a water animal'), (FRUIT, VEG, 'fruits', 'a vegetable'), (LANDV, AIRV, 'road/rail vehicles', 'a flying machine'),
              (BIRDS, LAND, 'birds', 'an animal that is not a bird'), (VEG, FRUIT, 'vegetables', 'a fruit')]
+    if lv >= 2: pairs = [(BIRDS, LAND, 'birds', 'an animal that is not a bird'), (FRUIT, VEG, 'fruits', 'a vegetable')]  # only the closest groups
     pairs = [p for p in pairs if len(p[0]) >= 3 and len(p[1]) >= 1]; g, o, gn, on = rng.choice(pairs)
     three = rng.sample(g, 3); odd = rng.choice(o); items = three + [odd]; rng.shuffle(items)
     return Q("Which one does not belong with the others?", items, items.index(odd), f"{', '.join(nm(t) for t in three)} are {gn}; the {nm(odd)} is {on}.", od=od_pic, opt_h=70, opt_w=70)
 
 
 def v_tile(rng, lv):
-    pics = rng.sample(ANIM, 3); cols = rng.sample(range(6), 3)
-    spec = lambda r, c_: (pics[(r + c_) % 3], cols[(r - c_) % 3])
-    hr, hc = rng.randrange(3), rng.randrange(3); ans = spec(hr, hc)
-    wr = [spec(r, c_) for r in range(3) for c_ in range(3) if spec(r, c_) != ans]; rng.shuffle(wr)
+    k = 4 if lv >= 3 else 3
+    pics = rng.sample(ANIM, k); cols = rng.sample(range(6) if lv == 1 else [0, 1, 2, 3, 5], k)  # no orange above level 1: its pale tile looks like red's
+    spec = lambda r, c_: (pics[(r + c_) % 3], cols[(r - c_) % 3]) if k == 3 else (pics[r ^ c_], cols[r ^ (0, 2, 3, 1)[c_]])
+    hr, hc = rng.randrange(k), rng.randrange(k); ans = spec(hr, hc)
+    if lv == 1:
+        wr = [spec(r, c_) for r in range(3) for c_ in range(3) if spec(r, c_) != ans]; rng.shuffle(wr)
+    else:  # near misses, so both the animal and the colour have to be checked
+        p2 = rng.choice([p for p in pics if p != ans[0]]); c2 = rng.choice([x for x in cols if x != ans[1]])
+        wr = [(ans[0], c2), (p2, ans[1]), (p2, c2)]
     opts, a = mc(rng, ans, wr)
 
     def tile(c, x, y, w, h, sp):
@@ -243,12 +249,12 @@ def v_tile(rng, lv):
         c.setStrokeColor(colors.grey); c.rect(x, y, w, h, 1, 0); fit(c, sp[0], x, y, w, h, .8)
 
     def fig(c, x, y, w, h):
-        s = 54
-        for r in range(3):
-            for k in range(3):
-                bx, by = x + k * s, y + 4 + (2 - r) * s
-                if (r, k) == (hr, hc): qmark(c, bx, by, s, s)
-                else: tile(c, bx, by, s, s, spec(r, k))
+        s = 54 if k == 3 else 41
+        for r in range(k):
+            for j in range(k):
+                bx, by = x + j * s, y + 4 + (k - 1 - r) * s
+                if (r, j) == (hr, hc): qmark(c, bx, by, s, s)
+                else: tile(c, bx, by, s, s, spec(r, j))
     return Q("Which of the pictures will complete the pattern in the grid?", opts, a, "Each row and each column has every animal once, and every background colour once.", fig=fig, fig_h=170, od=tile, opt_h=60, opt_w=60)
 
 
@@ -324,7 +330,7 @@ def a_balance(rng, lv):
             ry -= 40
         pic(c, ask[0], ox + 24, ry + 16, 32); c.drawString(ox + 50, ry + 8, '=')
         c.drawString(ox + 82, ry + 8, '?'); pic(c, ask[1], ox + 125, ry + 16, 28)
-    return Q("Look at the balance puzzle. How many pictures should replace the '?'", [str(o) for o in opts], a,
+    return Q("Each line shows two sides that weigh the same. How many pictures should replace the '?' so both sides still weigh the same", [str(o) for o in opts], a,
              (f"1 {nm(p[0])} = {x} {pl(p[1])}, and each {nm(p[1])} = {y} {pl(p[2])}. So 1 {nm(p[0])} is {x} groups of {y}, which is {ans} {pl(p[2])}." if lv >= 2
               else f"The first line shows 1 {nm(p[0])} balancing {ans} {pl(p[1])}, so '?' is {ans}."), fig=fig2, fig_h=40 * (len(rows) + 1) + 6)
 
@@ -338,10 +344,15 @@ GOES = {'rabbit': 'A rabbit likes carrots', 'monkey': 'A monkey likes bananas', 
 
 def a_analogy_pic(rng, lv):
     (a1, b1), (a2, b2) = rng.sample(PAIRS, 2)
-    others = [b for _, b in PAIRS if b != b2] + [x for x in FOOD if x != b2]; opts, a = mc(rng, b2, rng.sample(list(dict.fromkeys(others)), 3))
+    shown, ans = [a1, b1, a2], b2
+    if lv >= 3: shown, ans = [b1, a1, b2], a2  # turned round: food first, find the animal
+    if lv == 1:
+        others = [b for _, b in PAIRS if b != b2] + [x for x in FOOD if x != b2]; opts, a = mc(rng, b2, rng.sample(list(dict.fromkeys(others)), 3))
+    else:  # every wrong choice belongs to another pair, so none can be ruled out at a glance
+        opts, a = mc(rng, ans, [p[0 if lv >= 3 else 1] for p in PAIRS if p[0 if lv >= 3 else 1] != ans])
 
     def fig(c, x, y, w, h):
-        for i, (n, q) in enumerate([(a1, 0), (b1, 0), (a2, 0)]):
+        for i, n in enumerate(shown):
             bx = x + i * 78 + (20 if i == 2 else 0); c.setStrokeColor(colors.lightgrey); c.rect(bx, y + 4, 62, 62); fit(c, n, bx, y + 4, 62, 62, .8)
         c.setFont('Helvetica-Bold', 20); c.setFillColor(colors.black); c.drawString(x + 64, y + 28, ':'); c.drawString(x + 64 + 98 - 6, y + 28, '::')
         c.drawString(x + 3 * 78 + 20 - 18, y + 28, ':'); qmark(c, x + 3 * 78 + 20, y + 4, 62, 62)
@@ -371,6 +382,13 @@ def a_venn(rng, lv):
 
 
 def a_arrange(rng, lv):
+    if lv >= 2:  # four children; level 3 also shuffles the clues and words some from the other side
+        p = rng.sample(NAMES, 4)
+        cl = [f"{p[i + 1]} stands to the right of {p[i]}." if lv >= 3 and rng.random() < .5 else f"{p[i]} stands to the left of {p[i + 1]}." for i in range(3)]
+        if lv >= 3: rng.shuffle(cl)
+        idx, where = rng.choice([(0, 'at the left end'), (3, 'at the right end'), (1, 'second from the left')])
+        opts, a = mc(rng, p[idx], [x for x in p if x != p[idx]])
+        return Q(' '.join(cl) + f" Who is standing {where}?", opts, a, f"Left to right: {', '.join(p)}.")
     n = rng.sample(NAMES, 3); mode = rng.choice(['middle', 'first', 'last'])
     txt = f"{n[0]} stands to the left of {n[1]}. {n[2]} stands to the right of {n[1]}. Who is standing {'in the middle' if mode == 'middle' else 'at the left end' if mode == 'first' else 'at the right end'}?"
     ans = {'middle': n[1], 'first': n[0], 'last': n[2]}[mode]

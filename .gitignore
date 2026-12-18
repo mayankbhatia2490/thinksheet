@@ -13,3 +13,5 @@ __pycache__/
 *.pyc
 *.log
 .env
+# Session notes, not for GitHub
+HANDOFF.md

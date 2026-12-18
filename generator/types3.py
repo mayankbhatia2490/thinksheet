@@ -62,6 +62,17 @@ def n3_unknown(rng, lv):
 
 @hard('Tricky pattern')
 def n3_series2(rng, lv):
+    if lv >= 5:
+        kind, a = rng.choice(['double', 'square', 'minus']), rng.randint(1, 30)
+        if kind == 'double':
+            d = rng.randint(2, 3); seq = [a + d * (2 ** i - 1) for i in range(6)]; why = f"The jumps double each time: +{d}, +{2 * d}, +{4 * d} ..."
+        elif kind == 'square':
+            seq = [a + sum(j * j for j in range(1, i + 1)) for i in range(6)]; why = "The jumps are 1x1, 2x2, 3x3, 4x4, then 5x5."
+        else:
+            d = rng.randint(2, 5); seq = [d + rng.randint(1, 9)]
+            for _ in range(5): seq.append(seq[-1] * 2 - d)
+            why = f"Each number is double the one before, take away {d}."
+        return num_q(rng, f"Find the next number:  {', '.join(map(str, seq[:5]))}, ?", seq[5], why, (2, 4, 1, 3, 5, 8))
     kind = rng.choice(['alt', 'grow', 'two'])
     if kind == 'alt':
         a, d, m = rng.randint(2, 6), rng.randint(2, 6), 2; seq = [a]
@@ -139,10 +150,15 @@ def n3_time(rng, lv):
 # ---------------- ANALYTICAL ----------------
 @hard('Line-up clues')
 def a3_order(rng, lv):
-    n = 5; p = rng.sample(NAMES, n); adj = rng.choice([('taller', 'tallest', 'shortest'), ('older', 'oldest', 'youngest'), ('faster', 'fastest', 'slowest')])
+    n = 6 if lv >= 5 else 5; p = rng.sample(NAMES, n); adj = rng.choice([('taller', 'tallest', 'shortest'), ('older', 'oldest', 'youngest'), ('faster', 'fastest', 'slowest')])
     cl = [f"{p[i]} is {adj[0]} than {p[i + 1]}." for i in range(n - 1)]; rng.shuffle(cl)
-    what = rng.choice(['mid', 'second', 'fourth'])
-    idx = {'mid': 2, 'second': 1, 'fourth': 3}[what]; q = {'mid': 'in the middle', 'second': f'the second {adj[1]}', 'fourth': f'the second {adj[2]}'}[what]
+    if lv >= 5:  # six children, some clues worded the other way round, and a harder place to find
+        less = {'taller': 'shorter', 'older': 'younger', 'faster': 'slower'}[adj[0]]
+        cl = [f"{p[i + 1]} is {less} than {p[i]}." if rng.random() < .5 else f"{p[i]} is {adj[0]} than {p[i + 1]}." for i in range(n - 1)]; rng.shuffle(cl)
+        idx, q = rng.choice([(2, f'the third {adj[1]}'), (3, f'the third {adj[2]}'), (4, f'the second {adj[2]}')])
+    else:
+        what = rng.choice(['mid', 'second', 'fourth'])
+        idx = {'mid': 2, 'second': 1, 'fourth': 3}[what]; q = {'mid': 'in the middle', 'second': f'the second {adj[1]}', 'fourth': f'the second {adj[2]}'}[what]
     wr = [x for x in p if x != p[idx]]
     opts, a = mc(rng, p[idx], wr)
     return Q(f"Read the clues.  {'  '.join(cl)}\nWho is {q}?", opts, a, f"Put them in order from {adj[1]} to {adj[2]}: {', '.join(p)}. So the answer is {p[idx]}.")
@@ -151,17 +167,17 @@ def a3_order(rng, lv):
 @hard('Who is lying?')
 def a3_truth(rng, lv):
     for _ in range(200):
-        box = ['red', 'blue', 'green']; sts = []
+        box = ['red', 'blue', 'green'] + (['yellow'] if lv >= 5 else []); sts = []
         for b in box:
             tgt = rng.choice(box); neg = rng.random() < .5; sts.append((tgt, neg))
-        holds = [[(pos == box.index(t)) != ng for t, ng in sts] for pos in range(3)]
-        ok = [pos for pos in range(3) if sum(holds[pos]) == 1]
+        holds = [[(pos == box.index(t)) != ng for t, ng in sts] for pos in range(len(box))]
+        ok = [pos for pos in range(len(box)) if sum(holds[pos]) == 1]
         if len(ok) == 1: break
     else: raise ValueError
     ans = box[ok[0]]
     notes = '  '.join(f"The {b} box says: \"The prize is {'not ' if ng else ''}in the {t} box.\"" for b, (t, ng) in zip(box, sts))
-    opts, a = mc(rng, ans, [x for x in ['red', 'blue', 'green', 'cannot tell'] if x != ans])
-    return Q(f"A prize is in one of three boxes.  {notes}\nOnly ONE of the three notes is true. Which box has the prize?", opts, a,
+    opts, a = mc(rng, ans, [x for x in (box if lv >= 5 else box + ['cannot tell']) if x != ans])
+    return Q(f"A prize is in one of {'four' if lv >= 5 else 'three'} boxes.  {notes}\nOnly ONE of the {'four' if lv >= 5 else 'three'} notes is true. Which box has the prize?", opts, a,
              f"Try each box. Only when the prize is in the {ans} box is exactly one note true.")
 
 
@@ -181,6 +197,13 @@ def a3_code(rng, lv):
 
 @hard('Letter pattern')
 def a3_letters(rng, lv):
+    if lv >= 5:  # two patterns at once: the first letter jumps further each time, the second goes backwards
+        f0, k = rng.randint(0, 5), rng.randint(2, 3); s0 = rng.randint(4 * k + 1, 24)
+        L = lambda i: chr(65 + i); pr = [(f0 + j, s0 - k * i) for i, j in enumerate((0, 1, 3, 6, 10))]
+        f, s = pr[4]; f2 = f + rng.choice([-1, 1])
+        opts, a = mc(rng, L(f) + L(s), [L(f) + L(s + 1), L(f2) + L(s), L(f2) + L(s + 1)])
+        return Q(f"Which pair of letters comes next?   {', '.join(L(x) + L(y) for x, y in pr[:4])}, ?", opts, a,
+                 f"The first letter jumps 1, 2, 3 and then 4. The second goes back {k} each time. So the pair is {L(f)}{L(s)}.")
     gap = rng.randint(1, 2); st = rng.randint(0, 5); seq = [st]
     for i in range(5): seq.append(seq[-1] + gap + i)
     if seq[-1] > 25: raise ValueError
@@ -191,8 +214,34 @@ def a3_letters(rng, lv):
              f"Count the jumps: +{gap}, +{gap + 1}, +{gap + 2}, +{gap + 3}, and next +{gap + 4}. {L(seq[4])} + {gap + 4} = {ans}.")
 
 
+# Level 5: two rules to join, or a sentence that tempts a wrong jump.
+IFTHEN_HARD = [
+    ("Every dancer in the club can sing. Some singers in the club play drums. Mia is a dancer in the club.", "Mia can sing.",
+     ["Mia plays drums.", "Every singer in the club is a dancer.", "Some dancers in the club cannot sing."], "All dancers can sing and Mia is a dancer. Nothing says Mia is one of the drummers."),
+    ("If the shop is open, the light is on. If the light is on, the sign is lit. The sign is NOT lit.", "The shop is not open.",
+     ["The shop is open.", "The light is on.", "The sign is broken."], "No lit sign means the light is off, and no light means the shop is not open."),
+    ("Nobody who is late gets a sticker. Everyone in the red group got a sticker.", "Nobody in the red group was late.",
+     ["Everyone who was on time got a sticker.", "The red group arrived first.", "Some of the red group were late."], "A late child gets no sticker. All the red group got one, so none of them was late."),
+    ("Every square in the box is blue. Some blue things in the box are big. There is a red shape in the box.", "The red shape is not a square.",
+     ["The red shape is big.", "All big things in the box are blue.", "The red shape is a circle."], "Every square is blue, so a red shape cannot be a square."),
+    ("Either Omar or Lena has the key. Omar does not have it. Whoever has the key must open the gate.", "Lena must open the gate.",
+     ["Omar must open the gate.", "Lena lost the key.", "Nobody has the key."], "Omar does not have it, so Lena does, and the one with the key opens the gate."),
+    ("All the cats in the house like milk. Some animals that like milk can climb. Tiger does not like milk.", "Tiger is not one of the cats in the house.",
+     ["Tiger cannot climb.", "Tiger is a dog.", "All animals that can climb like milk."], "Every cat in the house likes milk. Tiger does not, so Tiger is not one of them."),
+    ("If Sara practises, she passes. If Sara passes, she gets a bike. Sara did not get a bike.", "Sara did not practise.",
+     ["Sara practised but did not pass.", "Sara passed the test.", "Sara does not like bikes."], "No bike means she did not pass, and not passing means she did not practise."),
+    ("If the alarm rings, everyone goes outside. When everyone is outside, the class is empty. The class is NOT empty.", "The alarm did not ring.",
+     ["The alarm rang.", "Everyone is outside.", "The alarm is broken."], "The class is not empty, so not everyone went outside, so the alarm did not ring."),
+    ("No green toy in the box has wheels. All the cars in the box have wheels. Zed is a green toy in the box.", "Zed is not a car.",
+     ["Zed is a ball.", "All the toys without wheels are green.", "Zed is a car without wheels."], "Zed is green, so Zed has no wheels, and every car has wheels."),
+    ("The gate or the door is open. If the gate is open, the dog is in the garden. The dog is NOT in the garden.", "The door is open.",
+     ["The gate is open.", "The gate and the door are both shut.", "The dog is lost."], "The dog is not in the garden, so the gate is not open. That leaves the door."),
+]
 @hard('Think it through')
 def a3_ifthen(rng, lv):
+    if lv >= 5:
+        txt, ans, wr, why = rng.choice(IFTHEN_HARD); opts, a = mc(rng, ans, wr)
+        return Q(txt + "  Which sentence MUST be true?", opts, a, why)
     n = rng.choice(NAMES)
     items = [
         (f"Every pupil in class 3 has a library card. {n} is in class 3.  Which sentence MUST be true?", f"{n} has a library card.",
@@ -216,6 +265,11 @@ def a3_ifthen(rng, lv):
 
 @hard('Clue chain')
 def a3_chain(rng, lv):
+    if lv >= 5:  # one more link in the chain and everything to add up
+        a_, b_, c_, d_ = rng.sample(NAMES, 4); r = rng.randint(4, 9); d = rng.randint(3, 9); m = rng.randint(2, 3); k = rng.randint(2, 5)
+        tom = r * m; sam = tom + d; low = sam - k; ans = r + tom + sam + low
+        txt = f"{c_} has {r} marbles. {b_} has {m} times as many as {c_}. {a_} has {d} more than {b_}. {d_} has {k} fewer than {a_}. How many marbles do all four have altogether?"
+        return traps(rng, ans, [ans - r, ans + 2 * k, r + tom + sam, ans + k, ans - low + k], txt, f"{c_}: {r}. {b_}: {tom}. {a_}: {sam}. {d_}: {low}. Together: {ans}.")
     a_, b_, c_ = rng.sample(NAMES, 3); r = rng.randint(4, 9); d = rng.randint(3, 9); m = rng.randint(2, 3)
     tom = r * m; sam = tom + d
     if rng.random() < .5:
@@ -411,6 +465,11 @@ REL = {-2: 'the day before yesterday', -1: 'yesterday', 1: 'tomorrow', 2: 'the d
 
 @hard('Days of the week')
 def a3_days(rng, lv):
+    if lv >= 5:  # find today first, then count past a whole week
+        back, ahead, d0 = rng.randint(2, 4), rng.randint(8, 20), rng.randrange(7); ans = (d0 + back + ahead) % 7
+        opts, a = mc(rng, DAYS[ans], [DAYS[(ans + x) % 7] for x in rng.sample([1, -1, 2, -2, 3], 3)])
+        return Q(f"{back} days ago was {DAYS[d0]}. What day will it be {ahead} days from today?", opts, a,
+                 f"Today is {DAYS[(d0 + back) % 7]}. The days repeat every 7, so count on {ahead % 7} from today: {DAYS[ans]}.")
     known = rng.choice([-2, -1, 1, 2]); d0 = rng.randrange(7); today = (d0 - known) % 7
     ask = rng.choice([x for x in (-1, 1, 2, 3, 4, 5, -3) if x != known]); ans = (today + ask) % 7
     when = {-3: 'was 3 days ago', -1: 'was yesterday', 1: 'is tomorrow', 2: 'is the day after tomorrow', 3: 'is 3 days from today', 4: 'is 4 days from today', 5: 'is 5 days from today'}[ask]
@@ -431,22 +490,23 @@ def a3_weigh(rng, lv):
 
 @hard('Seating plan')
 def a3_seating(rng, lv):
-    people = rng.sample(NAMES, 5)
+    n = 6 if lv >= 5 else 5; lo, hi, need = (10, 14, 5) if lv >= 5 else (5, 6, 4)
+    people = rng.sample(NAMES, n)
     for _ in range(300):
-        order = rng.sample(people, 5); pos = {p: i for i, p in enumerate(order)}; cl = []
-        for _ in range(rng.randint(5, 6)):
+        order = rng.sample(people, n); pos = {p: i for i, p in enumerate(order)}; cl = []
+        for _ in range(rng.randint(lo, hi)):
             t = rng.choice(['end', 'next', 'left', 'between']); a_, b_, c_ = rng.sample(people, 3)
-            if t == 'end' and pos[a_] in (0, 4): cl.append((f"{a_} sits at one end of the row.", lambda o, a_=a_: o.index(a_) in (0, 4)))
+            if t == 'end' and pos[a_] in (0, n - 1): cl.append((f"{a_} sits at one end of the row.", lambda o, a_=a_: o.index(a_) in (0, n - 1)))
             elif t == 'next' and abs(pos[a_] - pos[b_]) == 1: cl.append((f"{a_} sits right next to {b_}.", lambda o, a_=a_, b_=b_: abs(o.index(a_) - o.index(b_)) == 1))
             elif t == 'left' and pos[a_] < pos[b_]: cl.append((f"{a_} sits somewhere to the left of {b_}.", lambda o, a_=a_, b_=b_: o.index(a_) < o.index(b_)))
             elif t == 'between' and abs(pos[b_] - pos[c_]) == 2 and pos[a_] * 2 == pos[b_] + pos[c_]:
-                cl.append((f"{a_} sits exactly between {b_} and {c_}.", lambda o, a_=a_, b_=b_, c_=c_: o.index(a_) * 2 == o.index(b_) + o.index(c_) and abs(o.index(b_) - o.index(c_)) == 2))
+                cl.append((f"{a_} sits right next to both {b_} and {c_}, in the middle.", lambda o, a_=a_, b_=b_, c_=c_: o.index(a_) * 2 == o.index(b_) + o.index(c_) and abs(o.index(b_) - o.index(c_)) == 2))
         sols = [o for o in itertools.permutations(people) if all(f(o) for _, f in cl)]
-        if len(cl) >= 4 and len(sols) == 1: break
+        if len(cl) >= need and len(sols) == 1: break
     else: raise ValueError
-    seat = rng.randrange(5); ans = order[seat]
+    seat = rng.randrange(n); ans = order[seat]
     opts, a = mc(rng, ans, [p for p in people if p != ans])
-    return Q("Five children sit in a row of seats 1 to 5, from left to right.\n" + "  ".join(t for t, _ in cl) + f"\nWho sits in seat {seat + 1}?", opts, a,
+    return Q(f"{'Six' if n == 6 else 'Five'} children sit in a row of seats 1 to {n}, from left to right.\n" + "  ".join(t for t, _ in cl) + f"\nWho sits in seat {seat + 1}?", opts, a,
              "Try the clues one by one and cross out places that cannot work. Only one order fits all the clues: " + ", ".join(order) + ".")
 
 

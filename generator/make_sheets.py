@@ -4,7 +4,7 @@ plus a separate answer key with explanations.  Usage:
   python make_sheets.py --skill all --start 1 --count 5 --level 2 --out ../new_sheets
   python make_sheets.py --selftest
 """
-import argparse, difflib, itertools, math, os, random, re
+import argparse, difflib, itertools, math, os, random, re, threading
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.utils import simpleSplit
@@ -168,7 +168,7 @@ def n_series(rng, lv):
         return Q("Find the next term in the sequence: " + ', '.join(t[:3]) + ", __", opts, a,
                  f"Numbers go down by {st} and letters skip {st - 1} back: next is {corr}.")
     kind = rng.choice(['add', 'sub', 'grow', 'dbl'] if lv >= 2 else ['add', 'sub'])
-    if kind == 'add': s = rng.randint(2, 5 if lv == 1 else 9); t = [rng.randint(1, 20) + s * i for i in range(5)]; step = s
+    if kind == 'add': s = rng.randint(2, 5 if lv == 1 else 9); b = rng.randint(1, 20); t = [b + s * i for i in range(5)]; step = s
     elif kind == 'sub': s = rng.randint(2, 5 if lv == 1 else 9); b = rng.randint(40, 70); t = [b - s * i for i in range(5)]; step = s
     elif kind == 'grow': d = rng.randint(1, 3); b = rng.randint(1, 10); t = [b]; [t.append(t[-1] + d + i) for i in range(4)]; step = d + 4
     else: b = rng.randint(1, 4); t = [b * 2 ** i for i in range(5)]; step = t[-1]
@@ -351,7 +351,63 @@ ODD_WORDS = [('Apple', 'Banana', 'Mango', 'Grapes', 'fruits'), ('Dog', 'Cat', 'C
              ('Carrot', 'Potato', 'Onion', 'Tomato', 'vegetables'), ('Shirt', 'Pants', 'Socks', 'Frock', 'clothes')]
 
 
+# Harder word sets for levels 2 and 3: the groups are closer together and the rule takes more thought.
+ODD_HARD = {
+    2: [('Cow', 'Goat', 'Sheep', 'Lion', 'Cows, goats and sheep live on farms; a lion is a wild animal.'),
+        ('Car', 'Bus', 'Truck', 'Boat', 'A car, a bus and a truck travel on roads; a boat travels on water.'),
+        ('Rose', 'Lily', 'Tulip', 'Mango', 'Rose, lily and tulip are flowers; a mango is a fruit.'),
+        ('Apple', 'Mango', 'Banana', 'Carrot', 'Apple, mango and banana are fruits; a carrot is a vegetable.'),
+        ('Eye', 'Ear', 'Nose', 'Knee', 'Eyes, ears and a nose are on your face; a knee is on your leg.'),
+        ('Pencil', 'Pen', 'Crayon', 'Ruler', 'You write with a pencil, pen or crayon; a ruler is for measuring.'),
+        ('Monday', 'Friday', 'Sunday', 'March', 'Monday, Friday and Sunday are days; March is a month.'),
+        ('Circle', 'Triangle', 'Square', 'Cube', 'Circle, triangle and square are flat shapes; a cube is solid.'),
+        ('Shirt', 'Trousers', 'Jacket', 'Pillow', 'You wear a shirt, trousers and a jacket; you sleep on a pillow.'),
+        ('Hen', 'Duck', 'Parrot', 'Rabbit', 'A hen, a duck and a parrot are birds; a rabbit is not.'),
+        ('Hammer', 'Saw', 'Screwdriver', 'Spoon', 'A hammer, a saw and a screwdriver are tools for building; a spoon is for eating.'),
+        ('Drum', 'Guitar', 'Flute', 'Radio', 'You play a drum, a guitar and a flute; a radio only plays sound back.')],
+    3: [('Whale', 'Dolphin', 'Seal', 'Shark', 'Whales, dolphins and seals breathe air; a shark is a fish and breathes in water.'),
+        ('Penguin', 'Ostrich', 'Emu', 'Parrot', 'Penguins, ostriches and emus cannot fly; a parrot can.'),
+        ('Bat', 'Eagle', 'Butterfly', 'Penguin', 'A bat, an eagle and a butterfly can fly; a penguin cannot.'),
+        ('Potato', 'Carrot', 'Radish', 'Tomato', 'Potatoes, carrots and radishes grow under the ground; tomatoes grow above it.'),
+        ('Water', 'Milk', 'Juice', 'Ice', 'Water, milk and juice are liquids; ice is solid.'),
+        ('Inch', 'Metre', 'Mile', 'Kilogram', 'Inch, metre and mile measure length; a kilogram measures weight.'),
+        ('Spider', 'Scorpion', 'Tick', 'Ant', 'Spiders, scorpions and ticks have eight legs; an ant has six.'),
+        ('January', 'March', 'May', 'June', 'January, March and May have 31 days; June has 30.'),
+        ('Square', 'Rectangle', 'Rhombus', 'Triangle', 'A square, a rectangle and a rhombus have four sides; a triangle has three.'),
+        ('Two', 'Four', 'Eight', 'Nine', 'Two, four and eight are even numbers; nine is odd.'),
+        ('Sun', 'Candle', 'Torch', 'Moon', 'The sun, a candle and a torch make their own light; the moon only reflects light.'),
+        ('Earth', 'Mars', 'Venus', 'Sun', 'Earth, Mars and Venus are planets; the sun is a star.')]}
+ANALOGY_HARD = {
+    2: [('Cow', 'Calf', 'Dog', 'Puppy', ['Kitten', 'Cub', 'Foal'], 'A calf is a baby cow, and a puppy is a baby dog.'),
+        ('Pen', 'Write', 'Knife', 'Cut', ['Wash', 'Draw', 'Stir'], 'A pen is used to write, and a knife is used to cut.'),
+        ('Glove', 'Hand', 'Sock', 'Foot', ['Shoe', 'Head', 'Knee'], 'A glove is worn on the hand, and a sock on the foot.'),
+        ('Bee', 'Hive', 'Horse', 'Stable', ['Nest', 'Den', 'Kennel'], 'A bee lives in a hive, and a horse in a stable.'),
+        ('Page', 'Book', 'Petal', 'Flower', ['Leaf', 'Garden', 'Stem'], 'A page is part of a book, and a petal is part of a flower.'),
+        ('Doctor', 'Hospital', 'Teacher', 'School', ['Lesson', 'Pupil', 'Office'], 'A doctor works in a hospital, and a teacher in a school.'),
+        ('Bird', 'Nest', 'Dog', 'Kennel', ['Hive', 'Web', 'Stable'], 'A bird sleeps in a nest, and a dog in a kennel.'),
+        ('Eye', 'See', 'Ear', 'Hear', ['Smell', 'Taste', 'Talk'], 'We see with our eyes, and hear with our ears.'),
+        ('Day', 'Night', 'Summer', 'Winter', ['Rain', 'Month', 'Morning'], 'Night is the opposite of day, and winter is the opposite of summer.'),
+        ('Baker', 'Bread', 'Tailor', 'Clothes', ['Shoes', 'Cake', 'Shop'], 'A baker makes bread, and a tailor makes clothes.'),
+        ('Car', 'Garage', 'Aeroplane', 'Hangar', ['Station', 'Harbour', 'Road'], 'A car is kept in a garage, and an aeroplane in a hangar.'),
+        ('Cup', 'Tea', 'Bowl', 'Soup', ['Spoon', 'Plate', 'Fork'], 'A cup holds tea, and a bowl holds soup.')],
+    3: [('Finger', 'Hand', 'Toe', 'Foot', ['Leg', 'Nail', 'Shoe'], 'A finger is part of a hand, and a toe is part of a foot.'),
+        ('Thermometer', 'Temperature', 'Clock', 'Time', ['Hand', 'Number', 'Alarm'], 'A thermometer measures temperature, and a clock measures time.'),
+        ('Metre', 'Length', 'Kilogram', 'Weight', ['Height', 'Heavy', 'Scale'], 'A metre is a unit of length, and a kilogram is a unit of weight.'),
+        ('Caterpillar', 'Butterfly', 'Tadpole', 'Frog', ['Fish', 'Egg', 'Pond'], 'A caterpillar grows into a butterfly, and a tadpole grows into a frog.'),
+        ('Island', 'Water', 'Oasis', 'Desert', ['Camel', 'Forest', 'River'], 'An island has water all around it, and an oasis has desert all around it.'),
+        ('Author', 'Book', 'Composer', 'Music', ['Piano', 'Singer', 'Stage'], 'An author writes books, and a composer writes music.'),
+        ('Petrol', 'Car', 'Food', 'Body', ['Plate', 'Kitchen', 'Hunger'], 'Petrol gives a car its energy, and food gives the body its energy.'),
+        ('Judge', 'Court', 'Chef', 'Kitchen', ['Food', 'Apron', 'Recipe'], 'A judge works in a court, and a chef in a kitchen.'),
+        ('Fin', 'Fish', 'Wing', 'Bird', ['Feather', 'Nest', 'Air'], 'A fish moves with its fins, and a bird with its wings.'),
+        ('Wool', 'Sheep', 'Silk', 'Silkworm', ['Cotton', 'Goat', 'Cloth'], 'Wool comes from a sheep, and silk from a silkworm.'),
+        ('Century', 'Years', 'Week', 'Days', ['Months', 'Hours', 'Year'], 'A century is made of years, and a week is made of days.'),
+        ('Triangle', 'Three', 'Hexagon', 'Six', ['Five', 'Eight', 'Four'], 'A triangle has three sides, and a hexagon has six.')]}
+
 def a_odd_words(rng, lv):
+    if lv >= 2:
+        g1, g2, g3, bad, why = rng.choice(ODD_HARD[min(lv, 3)])
+        opts, a = mc(rng, bad, [g1, g2, g3])
+        return Q("Find the odd one out?", opts, a, why)
     c1, c2 = rng.sample(ODD_WORDS, 2)
     good = rng.sample(c1[:4], 3); bad = rng.choice(c2[:4])
     opts, a = mc(rng, bad, good)
@@ -405,6 +461,10 @@ ANALOGY = [('Bird', 'Fly', 'Fish', 'Swim', ['Walk', 'Jump', 'Run'],
 
 
 def a_analogy(rng, lv):
+    if lv >= 2:
+        a1, b1, a2, b2, wr, link = rng.choice(ANALOGY_HARD[min(lv, 3)])
+        opts, a = mc(rng, b2, wr)
+        return Q(f"{a1} is to {b1} as {a2} is to ___", opts, a, f"{link} So the word is '{b2}'.")
     a1, b1, a2, b2, wr, link = rng.choice(ANALOGY)
     opts, a = mc(rng, b2, wr)
     return Q(f"{a1} is to {b1} as {a2} is to ___", opts, a, f"{link} So the word is '{b2}'.")
@@ -437,6 +497,14 @@ NAMES = ['Ria', 'Sam', 'Tom', 'Anu', 'Max', 'Zoya', 'Ben', 'Mia']
 
 
 def a_logic(rng, lv):
+    if lv >= 2:  # four children and shuffled clues; level 3 also words some clues the other way round
+        p = rng.sample(NAMES, 4)
+        more, less, most, least = rng.choice([('taller', 'shorter', 'tallest', 'shortest'), ('older', 'younger', 'oldest', 'youngest'), ('faster', 'slower', 'fastest', 'slowest')])
+        cl = [f"{p[i + 1]} is {less} than {p[i]}." if lv >= 3 and rng.random() < .5 else f"{p[i]} is {more} than {p[i + 1]}." for i in range(3)]
+        rng.shuffle(cl)
+        idx, which = rng.choice([(0, most), (3, least)] + ([(1, f'second {most}')] if lv >= 3 else []))
+        opts, i = mc(rng, p[idx], [x for x in p if x != p[idx]])
+        return Q(' '.join(cl) + f" Who is the {which}?", opts, i, f"From {most} to {least} the order is {', '.join(p)}.")
     n = rng.sample(NAMES, 4); top = rng.random() < .5; adj = rng.choice([('taller', 'tallest', 'shortest'), ('older', 'oldest', 'youngest'), ('faster', 'fastest', 'slowest')])
     a, b, c_ = n[0], n[1], n[2]
     txt = f"{a} is {adj[0]} than {b}. {b} is {adj[0]} than {c_}. Who is the {adj[1] if top else adj[2]}?"
@@ -606,14 +674,15 @@ NOT_TYPED = {'Greatest', 'Odd', 'Equiv', 'Missing', 'Same'}  # the options are t
 EQ = 'Feelings & Friends'
 
 
-def build(skill, num, lv):
-    import types2 as t, types3, types4, types5
+def plan(skill, num, lv):
+    """The ten question makers of a sheet, in order, the random source they share, and the level they build at."""
+    import types3, types5
     eq = skill == EQ
     own = skill in types5.POOLS  # Verbal and Memory & Concentration carry their own five levels
     if eq: lv = min(lv, 3)  # Feelings & Friends has three levels
     rng = random.Random(f"{skill}-{num}-{lv}-v3")
     pl_ = pools()
-    if eq: fs = list(types4.POOL); rng.shuffle(fs)
+    if eq: import types4; fs = list(types4.POOL); rng.shuffle(fs)
     elif own: fs = rng.sample(types5.POOLS[skill], 10)
     else:
         pool = list(dict.fromkeys(f for v in pl_.values() for f in v)) if skill == 'Mixed' else list(dict.fromkeys(pl_[skill]))
@@ -622,20 +691,62 @@ def build(skill, num, lv):
         hp = list(dict.fromkeys(f for v in types3.HARD.values() for f in v)) if skill == 'Mixed' else list(dict.fromkeys(types3.HARD[skill]))
         fs = rng.sample(hp, 10) if len(hp) >= 10 else rng.sample(hp, len(hp)) + rng.choices(hp, k=10 - len(hp))
         rng.shuffle(fs)
-    qs = []
-    for f in fs:
-        q, target = None, rng.randrange(4)  # the right answer's "centrality" is drawn at random so the options never give it away
-        for _ in range(16):
-            try: cand = f(rng, lv if f.__module__ in ('types3', 'types5') else min(lv, 3))
-            except (ValueError, AssertionError, IndexError, KeyError, RecursionError): continue
-            q = q or cand
-            if f.__name__ in ODD_ONE or centrality(cand) == target: q = cand; break
-        if q is None: f = n_blank; q = f(rng, min(lv, 3))
-        q.kind = t.LABEL.get(f.__name__) or types3.LABEL.get(f.__name__) or types4.LABEL.get(f.__name__) or types5.LABEL.get(f.__name__) or f.__name__.split('_', 1)[1].replace('_', ' ').title()
-        q.typein = lv >= 3 and q.kind not in NOT_TYPED and all(re.fullmatch(r'-?\d+', str(o)) for o in q.opts)
-        qs.append(q)
-    for q in qs: assert 0 <= q.ans < 4 and len(q.opts) == 4
-    return qs
+    return fs, rng, lv
+
+
+def make(f, rng, lv):
+    """One question from maker f, labelled with its kind."""
+    import types2 as t, types3, types4, types5
+    q, target = None, rng.randrange(4)  # the right answer's "centrality" is drawn at random so the options never give it away
+    for _ in range(16):
+        try: cand = f(rng, lv if f.__module__ in ('types3', 'types5') else min(lv, 3))
+        except (ValueError, AssertionError, IndexError, KeyError, RecursionError): continue
+        q = q or cand
+        if f.__name__ in ODD_ONE or centrality(cand) == target: q = cand; break
+    if q is None: f = n_blank; q = f(rng, min(lv, 3))
+    q.kind = t.LABEL.get(f.__name__) or types3.LABEL.get(f.__name__) or types4.LABEL.get(f.__name__) or types5.LABEL.get(f.__name__) or f.__name__.split('_', 1)[1].replace('_', ' ').title()
+    q.typein = lv >= 3 and q.kind not in NOT_TYPED and all(re.fullmatch(r'-?\d+', str(o)) for o in q.opts)
+    assert 0 <= q.ans < 4 and len(q.opts) == 4
+    return q
+
+
+sheet_build_lock = threading.RLock()
+V1_KEPT = 2  # Verbal level 1 sheets 1-2 were already answered by the children, so they stay exactly as they were
+_v1 = {}
+
+
+def _key(q): return (q.text, tuple(str(o) for o in q.opts))
+
+
+def _verbal1(num):
+    """Verbal level 1 draws from small word banks, so 600 slots repeated about 100 questions. From sheet 3 on, a question already
+    used on an earlier sheet is redrawn with a new seed (up to 8 tries; a bank that runs out keeps its repeat)."""
+    with sheet_build_lock:
+        for n in range(len(_v1) + 1, num + 1):
+            fs, rng, lv = plan('Verbal', n, 1); qs = [make(f, rng, lv) for f in fs]
+            if n > V1_KEPT:
+                seen = {_key(q) for m in range(1, n) for q in _v1[m]}
+                for i, f in enumerate(fs):
+                    for j in range(8):
+                        if _key(qs[i]) not in seen: break
+                        qs[i] = make(f, random.Random(f"Verbal-{n}-1-{i}-uniq{j}"), lv)
+            _v1[n] = qs
+        return _v1[num]
+
+
+def build(skill, num, lv):
+    if skill == 'Verbal' and lv == 1 and V1_KEPT < num <= 60: return list(_verbal1(num))
+    fs, rng, lv = plan(skill, num, lv)
+    return [make(f, rng, lv) for f in fs]
+
+
+def variant(skill, num, lv, qi, v):
+    """A new question of the same kind as slot qi, with new numbers. v = 1, 2, ... for each Fix-it try; the same v always gives the same question."""
+    fs, _, lv = plan(skill, num, lv); old = build(skill, num, lv)[qi]
+    for j in range(8):  # a maker with a tiny pool may draw the original again; try other seeds
+        q = make(fs[qi], random.Random(f"{skill}-{num}-{lv}-{qi}-fix{v}-{j}"), lv)
+        if (q.text, [str(o) for o in q.opts]) != (old.text, [str(o) for o in old.opts]): break
+    return q
 
 
 # ---------- PDF ----------

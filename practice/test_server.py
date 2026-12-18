@@ -99,8 +99,9 @@ assert g['sheets'] == 2 and g['n'] == 22 and g['right'] <= 12 and g['secs'] >= 3
 assert call('/api/sheet?skill=Visual&num=1&level=1', cookie=young)[1]['limit'] == server.LIMIT[1]
 call('/api/logout', {}, cookie=old)
 assert call('/api/progress', cookie=old)[0] == 401
-# the question clock: 2 extra for being right in time, nothing lost for being slow
-assert server.xp_for(1, True, False, 5000) == 12 and server.xp_for(1, True, False, 31000) == 10 and server.xp_for(1, False, False, 5000) == 2
+# speed earns nothing: points come from being right, typing it in, and having a go
+assert server.xp_for(1, True) == 10 and server.xp_for(3, True) == 20 and server.xp_for(3, True, True) == 30 and server.xp_for(1, False) == 2
+assert call('/api/answer', dict(ans, sid='q1', level=1, num=4, qi=0, choice=server.get_sheet('Visual', 4, 1)[0][0].ans, ms=500), cookie=young)[1]['xp'] == 10, 'a fast right answer is worth the same'
 # profile: each child sees their own, only the laptop sees them side by side
 s = call('/api/login', {'name': 'viaansh', 'pin': '1111'})[2]
 code_, mine, _ = call('/api/profile', cookie=s)
@@ -115,6 +116,7 @@ for i in range(40):  # 40 different questions, every fourth one a quick wrong ta
               (2e9 + i, 'g', 'Verbal', 1, 9, i, 'x', 0, int(i % 4 > 0), 1500 if i % 4 == 0 else 8000, kid))
 c.commit(); c.close()
 A = server.analysis(kid, 7); verbal = next(x for x in A['skills'] if x['skill'] == 'Verbal')
+assert len(A['weeks']) == 4 and all({'start', 'days', 'sheets', 'answers', 'pct'} <= set(w) for w in A['weeks']) and A['last'] and A['fix'] >= 0, A['weeks']  # parent dashboard rows
 assert A['verdict'] == 'Read with care' and verbal['guesses'] == 5 and verbal['verdict'].startswith('Guessing'), A
 # data is copied once a day
 copies = os.listdir(os.path.join(tmp, 'backups'))
@@ -152,11 +154,30 @@ miss(0, time.time() - 2 * 86400); miss(1, time.time()); miss(2, time.time() - 2 
 due = call('/api/fixit', cookie=old)[1]['questions']
 assert [(q['skill'], q['num'], q['qi']) for q in due] == [('Verbal', 1, 0)], 'not today\'s miss, not a changed question'
 assert call('/api/progress', cookie=old)[1]['fix'] == 1
+# it comes back as a new question of the same kind, not the letter the child may remember
+v1 = server.get_variant('Verbal', 1, 3, 0, 1)[0]
+assert due[0]['v'] == 1 and due[0]['sig'] == server.sig(v1) and server.sig(v1) != server.sig(qs[0]) and v1.kind == qs[0].kind
+assert server.sig(server.get_variant('Verbal', 1, 3, 0, 2)[0]) != server.sig(v1), 'every try gets new numbers'
 xp = call('/api/progress', cookie=old)[1]['xp']
-got = call('/api/answer', {'skill': 'Verbal', 'level': 3, 'num': 1, 'qi': 0, 'sid': 'f1', 'choice': qs[0].ans, 'ms': 9000}, cookie=old)[1]
+stale = call('/api/answer', {'skill': 'Verbal', 'level': 3, 'num': 1, 'qi': 0, 'sid': 'f1', 'choice': 0, 'sig': server.sig(qs[0]), 'v': 1}, cookie=old)
+assert stale[0] == 409, 'the old question is not the one that was asked'
+wrong = call('/api/answer', {'skill': 'Verbal', 'level': 3, 'num': 1, 'qi': 0, 'sid': 'f1', 'choice': (v1.ans + 1) % 4, 'sig': due[0]['sig'], 'v': 1}, cookie=old)[1]
+assert not wrong['correct'] and not wrong['first']
+assert call('/api/fixit', cookie=old)[1]['questions'] == [], 'a wrong try waits until tomorrow'
+c = sqlite3.connect(os.environ['DB']); c.execute("update attempts set ts=ts-172800 where sid='f1'"); c.commit(); c.close()
+again = call('/api/fixit', cookie=old)[1]['questions']
+assert len(again) == 1 and again[0]['v'] == 2 and again[0]['sig'] != due[0]['sig'], 'a wrong try stays in the list, with a new question'
+got = call('/api/answer', {'skill': 'Verbal', 'level': 3, 'num': 1, 'qi': 0, 'sid': 'f2', 'choice': server.get_variant('Verbal', 1, 3, 0, 2)[0].ans, 'sig': again[0]['sig'], 'v': 2, 'ms': 9000}, cookie=old)[1]
 assert got['correct'] and not got['first'] and got['xp'] == 0
 after = call('/api/progress', cookie=old)[1]
-assert after['fix'] == 0 and after['xp'] == xp
+assert after['fix'] == 0 and after['xp'] == xp, 'right on a new question retires it and adds no points'
+assert call('/api/answer', {'skill': 'Verbal', 'level': 3, 'num': 1, 'qi': 0, 'sid': 'f3', 'choice': 0, 'v': 5000}, cookie=old)[0] == 400
+# a saved answer is only matched to the question it was about, even when the generator has since changed the slot
+q = server.get_sheet('Visual', 1, 3)[0][0]
+row = lambda sk, lv, sg: (0, 's', sk, lv, 1, 0, q.kind, 0, 0, 0, None, None, sg)
+assert server.same_question(row('Visual', 3, server.sig(q)), q) and not server.same_question(row('Visual', 3, 'changed'), q)
+assert server.same_question(row('Visual', 1, None), q) and server.same_question(row('Verbal', 3, None), q)
+assert not server.same_question(row('Visual', 3, None), q), 'older answers at a level that was made harder'
 srv.shutdown()
 # journey levels: two strong first tries go up, repeats do not count, two weak go down, never below the age's start
 sheet = lambda ts, lv, num, right: {'ts': ts, 'skill': 'Visual', 'level': lv, 'num': num, 'right': right, 'total': 10}
@@ -201,4 +222,25 @@ for skill in ('Numerical Ability', 'Analytical Thinking', 'Visual', 'Mixed'):
                     total, bags, taken, more = map(int, m.groups()); marbles += 1
                     assert total % bags == 0 and taken <= bags and int(opts[q.ans]) == taken * total // bags + more, (q.text, opts, q.ans)
 assert marbles > 20, marbles
+# parent quiz: a first guess, never lower than the age's start, one level up at most, none for a child who cannot read
+top = {'reading': 3, 'counting': 3, 'patterns': 2, 'memory': 3, 'focus': 3}
+low = {k: 0 for k in top}
+assert set(server.placement(8, low).values()) == {3}, 'lowest answers stay at the age start'
+up = server.placement(8, top)
+assert up['Verbal'] == up['Visual'] == 4 and up['Feelings & Friends'] == 3, up  # at most one level up; Feelings & Friends tops out at 3
+assert max(server.placement(6, top).values()) == 2 and max(server.placement(5, top).values()) == 1, 'ages 4-5 are never lifted'
+assert server.placement(8, {**top, 'reading': 0})['Verbal'] == 3 and server.placement(8, {**top, 'focus': 0})['Visual'] == 3
+try: server.placement(8, {**top, 'reading': 9}); raise SystemExit('bad answer accepted')
+except ValueError: pass
+server.add_kid('Quizzed', 8, '4444'); server.save_placement('Quizzed', 8, top)
+assert server.starts_of('Quizzed')['Verbal'] == 4 and server.starts_of('Quizzed').get('Feelings & Friends') is None
+assert next(x for x in server.progress('Quizzed', 8)['skills'] if x['skill'] == 'Verbal')['level'] == 4
+assert server.allowed('Quizzed', 8, 'Verbal', 4), 'a quiz start opens its level'
+server.save_placement('Quizzed', 8, low); assert server.starts_of('Quizzed') == {}, 'saving again replaces the earlier answers'
+# Verbal level 1: sheets 1-2 (already answered) are unchanged, and no question repeats across the 60 sheets
+import make_sheets as ms
+seen = {(q.text, tuple(map(str, q.opts))) for n in range(1, 61) for q in ms.build('Verbal', n, 1)}
+assert len(seen) == 600, len(seen)
+fs, rng, lv = ms.plan('Verbal', 2, 1)
+assert [q.text for q in ms.build('Verbal', 2, 1)] == [ms.make(f, rng, lv).text for f in fs], 'sheet 2 must stay as the children saw it'
 print('all checks passed')

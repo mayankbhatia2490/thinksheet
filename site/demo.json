@@ -1,0 +1,1514 @@
+[
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Equiv",
+"text": "Which of the options will NOT give the same result as 3 + 10?",
+"opts": [
+"12 + 1",
+"5 + 8",
+"9 + 2",
+"10 + 3"
+],
+"ans": 2,
+"why": "3 + 10 = 13, and so do the other choices. But 9 + 2 = 11, so it is the different one."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Series",
+"text": "Find the next term in the series: 1, 6, 11, 16, __",
+"opts": [
+"16",
+"19",
+"20",
+"21"
+],
+"ans": 3,
+"why": "Add 5 each time: next is 21."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Blank",
+"text": "Fill in the blank.\n2 + __ = 9",
+"opts": [
+"7",
+"17",
+"8",
+"5"
+],
+"ans": 0,
+"why": "The two parts make 9. Take away the part you know: 9 - 2 = 7."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Greatest",
+"text": "Which is the greatest number?",
+"opts": [
+"22",
+"40",
+"52",
+"30"
+],
+"ans": 2,
+"why": "Compare tens first: 52 is the largest."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Ordering numbers",
+"text": "Arrange the numbers 52, 58, 42, 53 from smallest to greatest.",
+"opts": [
+"42, 53, 58, 52",
+"52, 58, 42, 53",
+"42, 52, 53, 58",
+"52, 42, 53, 58"
+],
+"ans": 2,
+"why": "Compare tens (and hundreds) first: 42, 52, 53, 58."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Missing",
+"text": "Which number should come in place of A so that the below is true?\n59 > A5",
+"opts": [
+"A = 7",
+"A = 8",
+"A = 9",
+"A = 4"
+],
+"ans": 3,
+"why": "'59 > A5' means A5 is smaller than 59. Put 4 in place of A: you get 45, which is smaller. The other choices do not work."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Ordering numbers",
+"text": "Arrange the numbers 12, 41, 55, 39 from smallest to greatest.",
+"opts": [
+"41, 12, 39, 55",
+"55, 12, 41, 39",
+"41, 55, 39, 12",
+"12, 39, 41, 55"
+],
+"ans": 3,
+"why": "Compare tens (and hundreds) first: 12, 39, 41, 55."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Same",
+"text": "Which option has all the numbers with the same digit at one's place?",
+"opts": [
+"67, 32, 68",
+"84, 43, 92",
+"15, 75, 95",
+"16, 69, 26"
+],
+"ans": 2,
+"why": "Only one group has the digit 5 at the one's place in every number."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Blank",
+"text": "Fill in the blank.\n__ + 2 = 15",
+"opts": [
+"23",
+"14",
+"15",
+"13"
+],
+"ans": 3,
+"why": "The two parts make 15. Take away the part you know: 15 - 2 = 13."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Greatest",
+"text": "Which is the smallest number?",
+"opts": [
+"42",
+"33",
+"58",
+"46"
+],
+"ans": 1,
+"why": "Compare tens first: 33 is the smallest."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Series",
+"text": "Find the next term in the series: 49, 45, 41, 37, __",
+"opts": [
+"35",
+"34",
+"33",
+"37"
+],
+"ans": 2,
+"why": "Subtract 4 each time: next is 33."
+},
+{
+"world": "Number Galaxy",
+"level": 1,
+"kind": "Blank",
+"text": "Fill in the blank.\n2 + __ = 9",
+"opts": [
+"5",
+"6",
+"7",
+"8"
+],
+"ans": 2,
+"why": "The two parts make 9. Take away the part you know: 9 - 2 = 7."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Same",
+"text": "Which option has all the numbers with the same digit at ten's place?",
+"opts": [
+"17, 88, 68",
+"53, 55, 58",
+"23, 87, 97",
+"42, 74, 13"
+],
+"ans": 1,
+"why": "Only one group has the digit 5 at the ten's place in every number."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Missing",
+"text": "Which number should come in place of A so that the below is true?\n49 < A2",
+"opts": [
+"A = 2",
+"A = 3",
+"A = 4",
+"A = 8"
+],
+"ans": 3,
+"why": "'49 < A2' means A2 is bigger than 49. Put 8 in place of A: you get 82, which is bigger. The other choices do not work."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"10, 20, 90",
+"10, 40, 75",
+"17, 31, 97",
+"15, 30, 65"
+],
+"ans": 2,
+"why": "The other groups are all multiples of 5; 17, 31, 97 is not. Check the last digit: multiples of 5 end in 0 or 5."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Series",
+"text": "Find the next term in the series: 10, 16, 22, 28, __",
+"opts": [
+"28",
+"34",
+"33",
+"32"
+],
+"ans": 1,
+"why": "Add 6 each time: next is 34."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Blank",
+"text": "Fill in the blank.\n27 + __ = 32",
+"opts": [
+"15",
+"6",
+"5",
+"7"
+],
+"ans": 2,
+"why": "The two parts make 32. Take away the part you know: 32 - 27 = 5."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Ordering numbers",
+"text": "Arrange the numbers 90, 51, 24, 166 from smallest to greatest.",
+"opts": [
+"24, 51, 90, 166",
+"24, 51, 166, 90",
+"51, 24, 166, 90",
+"90, 166, 51, 24"
+],
+"ans": 0,
+"why": "Compare tens (and hundreds) first: 24, 51, 90, 166."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Equiv",
+"text": "Which of the options will NOT give the same result as 11 - 2?",
+"opts": [
+"12 - 1",
+"15 - 6",
+"20 - 11",
+"12 - 3"
+],
+"ans": 0,
+"why": "11 - 2 = 9, and so do the other choices. But 12 - 1 = 11, so it is the different one."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Missing",
+"text": "Which number should come in place of A so that the below is true?\n50 < A4",
+"opts": [
+"A = 3",
+"A = 2",
+"A = 1",
+"A = 9"
+],
+"ans": 3,
+"why": "'50 < A4' means A4 is bigger than 50. Put 9 in place of A: you get 94, which is bigger. The other choices do not work."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Same",
+"text": "Which option has all the numbers with the same digit at ten's place?",
+"opts": [
+"28, 72, 84",
+"59, 78, 25",
+"44, 82, 87",
+"11, 15, 19"
+],
+"ans": 3,
+"why": "Only one group has the digit 1 at the ten's place in every number."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Greatest",
+"text": "Which is the smallest number?",
+"opts": [
+"135",
+"197",
+"166",
+"60"
+],
+"ans": 3,
+"why": "Compare tens first: 60 is the smallest."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Same",
+"text": "Which option has all the numbers with the same digit at ten's place?",
+"opts": [
+"82, 77, 36",
+"79, 86, 87",
+"52, 56, 57",
+"47, 73, 51"
+],
+"ans": 2,
+"why": "Only one group has the digit 5 at the ten's place in every number."
+},
+{
+"world": "Number Galaxy",
+"level": 2,
+"kind": "Ordering numbers",
+"text": "Arrange the numbers 108, 68, 191, 55 from smallest to greatest.",
+"opts": [
+"68, 108, 55, 191",
+"55, 191, 68, 108",
+"68, 108, 191, 55",
+"55, 68, 108, 191"
+],
+"ans": 3,
+"why": "Compare tens (and hundreds) first: 55, 68, 108, 191."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"10, 22, 36",
+"21, 55, 153",
+"38, 118, 162",
+"36, 72, 172"
+],
+"ans": 1,
+"why": "The other groups are all even numbers; 21, 55, 153 is not. Check the last digit: even numbers end in 0, 2, 4, 6 or 8."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Same",
+"text": "Which option has all the numbers with the same digit at ten's place?",
+"opts": [
+"52, 38, 11",
+"11, 59, 67",
+"83, 85, 87",
+"93, 21, 16"
+],
+"ans": 2,
+"why": "Only one group has the digit 8 at the ten's place in every number."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Ordering numbers",
+"text": "Arrange the numbers 932, 496, 352, 242 from greatest to smallest.",
+"opts": [
+"932, 352, 242, 496",
+"242, 932, 352, 496",
+"932, 496, 242, 352",
+"932, 496, 352, 242"
+],
+"ans": 3,
+"why": "Compare tens (and hundreds) first: 932, 496, 352, 242."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Series",
+"text": "Find the next term in the series: 2, 9, 16, 23, __",
+"opts": [
+"23",
+"28",
+"30",
+"29"
+],
+"ans": 2,
+"why": "Add 7 each time: next is 30."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Blank",
+"text": "Fill in the blank.\n__ + 3 = 6",
+"opts": [
+"13",
+"4",
+"3",
+"5"
+],
+"ans": 2,
+"why": "The two parts make 6. Take away the part you know: 6 - 3 = 3."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Equiv",
+"text": "Which of the options will NOT give the same result as 1 + 19?",
+"opts": [
+"15 + 5",
+"4 + 16",
+"15 + 7",
+"6 + 14"
+],
+"ans": 2,
+"why": "1 + 19 = 20, and so do the other choices. But 15 + 7 = 22, so it is the different one."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Greatest",
+"text": "Which is the smallest number?",
+"opts": [
+"470",
+"901",
+"556",
+"949"
+],
+"ans": 0,
+"why": "Compare tens first: 470 is the smallest."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Ordering numbers",
+"text": "Arrange the numbers 637, 275, 372, 210 from greatest to smallest.",
+"opts": [
+"275, 210, 372, 637",
+"210, 372, 275, 637",
+"210, 637, 372, 275",
+"637, 372, 275, 210"
+],
+"ans": 3,
+"why": "Compare tens (and hundreds) first: 637, 372, 275, 210."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Blank",
+"text": "Fill in the blank.\n__ + 6 = 21",
+"opts": [
+"15",
+"14",
+"13",
+"5"
+],
+"ans": 0,
+"why": "The two parts make 21. Take away the part you know: 21 - 6 = 15."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"45, 70, 145",
+"37, 87, 111",
+"40, 65, 130",
+"55, 145, 170"
+],
+"ans": 1,
+"why": "The other groups are all multiples of 5; 37, 87, 111 is not. Check the last digit: multiples of 5 end in 0 or 5."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Equiv",
+"text": "Which of the options will NOT give the same result as 2 + 6?",
+"opts": [
+"3 + 5",
+"1 + 7",
+"3 + 4",
+"6 + 2"
+],
+"ans": 2,
+"why": "2 + 6 = 8, and so do the other choices. But 3 + 4 = 7, so it is the different one."
+},
+{
+"world": "Number Galaxy",
+"level": 3,
+"kind": "Ordering numbers",
+"text": "Arrange the numbers 131, 476, 14, 878 from greatest to smallest.",
+"opts": [
+"878, 476, 131, 14",
+"131, 878, 476, 14",
+"131, 14, 878, 476",
+"476, 878, 14, 131"
+],
+"ans": 0,
+"why": "Compare tens (and hundreds) first: 878, 476, 131, 14."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Odd Words",
+"text": "Find the odd one out?",
+"opts": [
+"Sofa",
+"Chair",
+"Table",
+"Frock"
+],
+"ans": 3,
+"why": "Table, Sofa, Chair are furniture; Frock is not."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"10, 20, 30",
+"10, 30, 40",
+"20, 30, 40",
+"21, 47, 49"
+],
+"ans": 3,
+"why": "The other groups are all multiples of 10; 21, 47, 49 is not. Check the last digit: multiples of 10 end in 0."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Logic",
+"text": "Max is older than Ben. Ben is older than Tom. Who is the youngest?",
+"opts": [
+"Sam",
+"Max",
+"Tom",
+"Ben"
+],
+"ans": 2,
+"why": "Max is older than Ben, and Ben is older than Tom. So the order from oldest to youngest is Max, Ben, Tom."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"11, 31, 35",
+"13, 23, 25",
+"22, 24, 46",
+"13, 27, 31"
+],
+"ans": 2,
+"why": "The other groups are all odd numbers; 22, 24, 46 is not. Check the last digit: odd numbers end in 1, 3, 5, 7 or 9."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Who stands where",
+"text": "Zoya stands to the left of Tom. Mia stands to the right of Tom. Who is standing at the left end?",
+"opts": [
+"Tom",
+"Mia",
+"Ria",
+"Zoya"
+],
+"ans": 3,
+"why": "Left to right: Zoya, Tom, Mia."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Series",
+"text": "Find the next term in the series: 2, 3, 5, 8, __",
+"opts": [
+"12",
+"14",
+"15",
+"13"
+],
+"ans": 0,
+"why": "Add 1, then 2, then 3, then 4. Next: 12."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Odd Words",
+"text": "Find the odd one out?",
+"opts": [
+"Table",
+"Bed",
+"Bowl",
+"Chair"
+],
+"ans": 2,
+"why": "Bed, Table, Chair are furniture; Bowl is not."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Analogy",
+"text": "Teacher is to School as Doctor is to ___",
+"opts": [
+"Hospital",
+"Shop",
+"Home",
+"Farm"
+],
+"ans": 0,
+"why": "A teacher works in a school, and a doctor works in a hospital. So the word is 'Hospital'."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Analogy",
+"text": "Puppy is to Dog as Kitten is to ___",
+"opts": [
+"Cat",
+"Cow",
+"Mouse",
+"Lion"
+],
+"ans": 0,
+"why": "A puppy is a baby dog, and a kitten is a baby cat. So the word is 'Cat'."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Who stands where",
+"text": "Anu stands to the left of Sam. Mia stands to the right of Sam. Who is standing in the middle?",
+"opts": [
+"Mia",
+"Anu",
+"Sam",
+"Ria"
+],
+"ans": 2,
+"why": "Left to right: Anu, Sam, Mia."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"10, 12, 42",
+"23, 33, 49",
+"11, 25, 41",
+"13, 25, 47"
+],
+"ans": 0,
+"why": "The other groups are all odd numbers; 10, 12, 42 is not. Check the last digit: odd numbers end in 1, 3, 5, 7 or 9."
+},
+{
+"world": "Detective Island",
+"level": 1,
+"kind": "Odd Words",
+"text": "Find the odd one out?",
+"opts": [
+"Eagle",
+"Parrot",
+"Potato",
+"Sparrow"
+],
+"ans": 2,
+"why": "Parrot, Eagle, Sparrow are birds; Potato is not."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"31, 89, 95",
+"40, 50, 70",
+"30, 80, 90",
+"10, 50, 60"
+],
+"ans": 0,
+"why": "The other groups are all multiples of 10; 31, 89, 95 is not. Check the last digit: multiples of 10 end in 0."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Logic",
+"text": "Mia is faster than Tom. Ben is faster than Mia. Tom is faster than Max. Who is the fastest?",
+"opts": [
+"Max",
+"Ben",
+"Mia",
+"Tom"
+],
+"ans": 1,
+"why": "From fastest to slowest the order is Ben, Mia, Tom, Max."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Odd Words",
+"text": "Find the odd one out?",
+"opts": [
+"Circle",
+"Cube",
+"Triangle",
+"Square"
+],
+"ans": 1,
+"why": "Circle, triangle and square are flat shapes; a cube is solid."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Series",
+"text": "Find the next term in the series: 2, 6, 18, 54, __",
+"opts": [
+"164",
+"165",
+"163",
+"162"
+],
+"ans": 3,
+"why": "Multiply by 3 each time. Next: 162."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Who stands where",
+"text": "Ben stands to the left of Tom. Tom stands to the left of Ria. Ria stands to the left of Sam. Who is standing at the left end?",
+"opts": [
+"Tom",
+"Sam",
+"Ria",
+"Ben"
+],
+"ans": 3,
+"why": "Left to right: Ben, Tom, Ria, Sam."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Analogy",
+"text": "Baker is to Bread as Tailor is to ___",
+"opts": [
+"Shop",
+"Cake",
+"Shoes",
+"Clothes"
+],
+"ans": 3,
+"why": "A baker makes bread, and a tailor makes clothes. So the word is 'Clothes'."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Series",
+"text": "Find the next term in the series: 10, 13, 16, 19, __",
+"opts": [
+"24",
+"22",
+"23",
+"19"
+],
+"ans": 1,
+"why": "Add 3 each time. Next: 22."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Who stands where",
+"text": "Anu stands to the left of Ria. Ria stands to the left of Zoya. Zoya stands to the left of Tom. Who is standing at the right end?",
+"opts": [
+"Ria",
+"Tom",
+"Anu",
+"Zoya"
+],
+"ans": 1,
+"why": "Left to right: Anu, Ria, Zoya, Tom."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Odd Words",
+"text": "Find the odd one out?",
+"opts": [
+"Car",
+"Bus",
+"Truck",
+"Boat"
+],
+"ans": 3,
+"why": "A car, a bus and a truck travel on roads; a boat travels on water."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Analogy",
+"text": "Bee is to Hive as Horse is to ___",
+"opts": [
+"Den",
+"Nest",
+"Stable",
+"Kennel"
+],
+"ans": 2,
+"why": "A bee lives in a hive, and a horse in a stable. So the word is 'Stable'."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"24, 46, 84",
+"13, 25, 81",
+"50, 66, 80",
+"28, 62, 74"
+],
+"ans": 1,
+"why": "The other groups are all even numbers; 13, 25, 81 is not. Check the last digit: even numbers end in 0, 2, 4, 6 or 8."
+},
+{
+"world": "Detective Island",
+"level": 2,
+"kind": "Logic",
+"text": "Sam is faster than Mia. Max is faster than Ria. Mia is faster than Max. Who is the fastest?",
+"opts": [
+"Ria",
+"Mia",
+"Sam",
+"Max"
+],
+"ans": 2,
+"why": "From fastest to slowest the order is Sam, Mia, Max, Ria."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"10, 50, 90",
+"55, 165, 185",
+"30, 40, 170",
+"20, 130, 180"
+],
+"ans": 1,
+"why": "The other groups are all multiples of 10; 55, 165, 185 is not. Check the last digit: multiples of 10 end in 0."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Odd Words",
+"text": "Find the odd one out?",
+"opts": [
+"Spider",
+"Scorpion",
+"Tick",
+"Ant"
+],
+"ans": 3,
+"why": "Spiders, scorpions and ticks have eight legs; an ant has six."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Logic",
+"text": "Anu is older than Tom. Anu is younger than Ben. Ben is younger than Mia. Who is the youngest?",
+"opts": [
+"Ben",
+"Anu",
+"Tom",
+"Mia"
+],
+"ans": 2,
+"why": "From oldest to youngest the order is Mia, Ben, Anu, Tom."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Who stands where",
+"text": "Mia stands to the right of Ria. Ria stands to the right of Zoya. Tom stands to the right of Mia. Who is standing at the left end?",
+"opts": [
+"Ria",
+"Zoya",
+"Tom",
+"Mia"
+],
+"ans": 1,
+"why": "Left to right: Zoya, Ria, Mia, Tom."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Analogy",
+"text": "Petrol is to Car as Food is to ___",
+"opts": [
+"Kitchen",
+"Plate",
+"Body",
+"Hunger"
+],
+"ans": 2,
+"why": "Petrol gives a car its energy, and food gives the body its energy. So the word is 'Body'."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Series",
+"text": "Find the next term in the series: 1, 3, 9, 27, __",
+"opts": [
+"81",
+"78",
+"84",
+"80"
+],
+"ans": 0,
+"why": "Multiply by 3 each time. Next: 81."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Who stands where",
+"text": "Anu stands to the right of Tom. Ria stands to the right of Ben. Ben stands to the right of Anu. Who is standing at the left end?",
+"opts": [
+"Anu",
+"Ben",
+"Ria",
+"Tom"
+],
+"ans": 3,
+"why": "Left to right: Tom, Anu, Ben, Ria."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Logic",
+"text": "Anu is older than Zoya. Zoya is older than Ben. Ria is younger than Ben. Who is the youngest?",
+"opts": [
+"Zoya",
+"Ben",
+"Ria",
+"Anu"
+],
+"ans": 2,
+"why": "From oldest to youngest the order is Anu, Zoya, Ben, Ria."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"60, 110, 190",
+"10, 120, 180",
+"77, 103, 105",
+"70, 130, 160"
+],
+"ans": 2,
+"why": "The other groups are all multiples of 10; 77, 103, 105 is not. Check the last digit: multiples of 10 end in 0."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Analogy",
+"text": "Finger is to Hand as Toe is to ___",
+"opts": [
+"Leg",
+"Foot",
+"Nail",
+"Shoe"
+],
+"ans": 1,
+"why": "A finger is part of a hand, and a toe is part of a foot. So the word is 'Foot'."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Series",
+"text": "Find the next term in the series: 3, 4, 6, 9, __",
+"opts": [
+"13",
+"15",
+"10",
+"14"
+],
+"ans": 0,
+"why": "Add 1, then 2, then 3, then 4. Next: 13."
+},
+{
+"world": "Detective Island",
+"level": 3,
+"kind": "Odd Words",
+"text": "Find the odd one out?",
+"opts": [
+"Spider",
+"Ant",
+"Tick",
+"Scorpion"
+],
+"ans": 1,
+"why": "Spiders, scorpions and ticks have eight legs; an ant has six."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Rhymes",
+"text": "Which word RHYMES with 'ball'?",
+"opts": [
+"doll",
+"bell",
+"bat",
+"wall"
+],
+"ans": 3,
+"why": "'ball' and 'wall' rhyme. Both end in the sound 'all'."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Grammar",
+"text": "Fill the gap:\nToday I jump. Yesterday I ___.",
+"opts": [
+"jumped",
+"jumping",
+"jump",
+"jumps"
+],
+"ans": 0,
+"why": "The right word is 'jumped'. For something already done, most words add -ed."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Sentences",
+"text": "Fill the gap:\nWe use an umbrella when it ___.",
+"opts": [
+"sleeps",
+"reads",
+"sings",
+"rains"
+],
+"ans": 3,
+"why": "The missing word is 'rains'. An umbrella keeps the rain off you."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "ABC order",
+"text": "Which word comes FIRST in a dictionary?",
+"opts": [
+"egg",
+"ink",
+"dog",
+"lion"
+],
+"ans": 2,
+"why": "In ABC order: dog, egg, ink, lion. Look at 'dog' and 'egg': 'd' comes before 'e' in the alphabet."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Same meaning",
+"text": "Which word means the SAME as 'quick'?",
+"opts": [
+"slow",
+"late",
+"heavy",
+"fast"
+],
+"ans": 3,
+"why": "'quick' and 'fast' mean nearly the same. Both mean moving or doing something with speed."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Opposites",
+"text": "Which word means the OPPOSITE of 'day'?",
+"opts": [
+"noon",
+"week",
+"sun",
+"night"
+],
+"ans": 3,
+"why": "The opposite of 'day' is 'night'. Day is when it is light; night is when it is dark."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Jumbled letters",
+"text": "Unscramble the letters to make an animal:\nT A C",
+"opts": [
+"cat",
+"cow",
+"dog",
+"pig"
+],
+"ans": 0,
+"why": "C-A-T spells 'cat'. It uses each of the letters T A C once."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Joined words",
+"text": "Which word joins after 'sun' to make a new word?",
+"opts": [
+"shoe",
+"flower",
+"chair",
+"spoon"
+],
+"ans": 1,
+"why": "sun + flower = sunflower."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"water",
+"bread",
+"soup",
+"tea"
+],
+"ans": 1,
+"why": "Water, tea and soup are liquids: you drink or sip them. Bread is solid food that you chew."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Word pairs",
+"text": "Eye is to see as ear is to ___",
+"opts": [
+"talk",
+"hear",
+"walk",
+"smell"
+],
+"ans": 1,
+"why": "You see with your eyes, and you hear with your ears. So the word is 'hear'."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Jumbled letters",
+"text": "Unscramble the letters to make an animal:\nO C W",
+"opts": [
+"cow",
+"hen",
+"rat",
+"cat"
+],
+"ans": 0,
+"why": "C-O-W spells 'cow'. It uses each of the letters O C W once."
+},
+{
+"world": "Word Castle",
+"level": 1,
+"kind": "Joined words",
+"text": "Which word joins after 'foot' to make a new word?",
+"opts": [
+"pen",
+"leaf",
+"cup",
+"ball"
+],
+"ans": 3,
+"why": "foot + ball = football."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Rhymes",
+"text": "Which word RHYMES with 'tree'?",
+"opts": [
+"two",
+"bee",
+"try",
+"toy"
+],
+"ans": 1,
+"why": "'tree' and 'bee' rhyme. Both end in the sound 'ee'."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Joined words",
+"text": "Which word joins after 'class' to make a new word?",
+"opts": [
+"room",
+"cloud",
+"grass",
+"spoon"
+],
+"ans": 0,
+"why": "class + room = classroom."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Grammar",
+"text": "Fill the gap:\nOne box, two ___",
+"opts": [
+"boxes",
+"boxs",
+"boxies",
+"box"
+],
+"ans": 0,
+"why": "The right word is 'boxes'. Words ending in x add -es."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Word pairs",
+"text": "Fish is to water as bird is to ___",
+"opts": [
+"wing",
+"nest",
+"air",
+"egg"
+],
+"ans": 2,
+"why": "A fish moves through water, and a bird flies through air. So the word is 'air'."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"farmer",
+"hospital",
+"doctor",
+"chef"
+],
+"ans": 1,
+"why": "Chef, doctor and farmer are people who do a job. A hospital is a place where some of them work."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Sentences",
+"text": "Fill the gap:\nShe brushed her teeth ___ going to bed.",
+"opts": [
+"because",
+"between",
+"before",
+"under"
+],
+"ans": 2,
+"why": "The missing word is 'before'. 'Before' tells which came first: brushing, then bed."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Jumbled letters",
+"text": "Unscramble the letters to make a body part:\nG E L",
+"opts": [
+"eye",
+"arm",
+"leg",
+"ear"
+],
+"ans": 2,
+"why": "L-E-G spells 'leg'. It uses each of the letters G E L once."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Same meaning",
+"text": "Which word means the SAME as 'happy'?",
+"opts": [
+"glad",
+"sad",
+"cross",
+"tired"
+],
+"ans": 0,
+"why": "'happy' and 'glad' mean nearly the same. Both are the smiling feeling."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "ABC order",
+"text": "Which word comes FIRST in a dictionary?",
+"opts": [
+"yak",
+"net",
+"rat",
+"pig"
+],
+"ans": 1,
+"why": "In ABC order: net, pig, rat, yak. Look at 'net' and 'pig': 'n' comes before 'p' in the alphabet."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Opposites",
+"text": "Which word means the OPPOSITE of 'full'?",
+"opts": [
+"half",
+"empty",
+"heavy",
+"more"
+],
+"ans": 1,
+"why": "The opposite of 'full' is 'empty'. A full glass has no room for more; an empty glass has nothing in it."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"foot",
+"eye",
+"nose",
+"shoe"
+],
+"ans": 3,
+"why": "Nose, foot and eye are parts of your body. A shoe is something you wear, not a part of you."
+},
+{
+"world": "Word Castle",
+"level": 2,
+"kind": "Joined words",
+"text": "Which word joins after 'class' to make a new word?",
+"opts": [
+"room",
+"spoon",
+"grass",
+"cloud"
+],
+"ans": 0,
+"why": "class + room = classroom."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Jumbled letters",
+"text": "Unscramble the letters to make a colour:\nE U L B",
+"opts": [
+"grey",
+"pink",
+"blue",
+"gold"
+],
+"ans": 2,
+"why": "B-L-U-E spells 'blue'. It uses each of the letters E U L B once."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Grammar",
+"text": "Fill the gap:\nToday I teach. Yesterday I ___.",
+"opts": [
+"teached",
+"teach",
+"taught",
+"taughted"
+],
+"ans": 2,
+"why": "The right word is 'taught'. 'Teach' has its own past word: taught."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Sentences",
+"text": "Fill the gap:\nThe cat hid ___ the bed.",
+"opts": [
+"under",
+"since",
+"during",
+"until"
+],
+"ans": 0,
+"why": "The missing word is 'under'. 'Under' tells where. 'During', 'since' and 'until' tell about time."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Joined words",
+"text": "Which word joins after 'fire' to make a new word?",
+"opts": [
+"work",
+"nose",
+"milk",
+"chair"
+],
+"ans": 0,
+"why": "fire + work = firework."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "ABC order",
+"text": "Which word comes LAST in a dictionary?",
+"opts": [
+"bin",
+"box",
+"bus",
+"bed"
+],
+"ans": 2,
+"why": "In ABC order: bed, bin, box, bus. Look at 'box' and 'bus': both start with 'b', then 'o' comes before 'u' in the alphabet."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Opposites",
+"text": "Which word means the OPPOSITE of 'hard'?",
+"opts": [
+"strong",
+"rough",
+"soft",
+"tough"
+],
+"ans": 2,
+"why": "The opposite of 'hard' is 'soft'. A hard stone will not squash; a soft pillow will."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Word pairs",
+"text": "Doctor is to hospital as teacher is to ___",
+"opts": [
+"lesson",
+"school",
+"pupil",
+"book"
+],
+"ans": 1,
+"why": "A doctor works in a hospital, and a teacher works in a school. So the word is 'school'."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Rhymes",
+"text": "Which word RHYMES with 'light'?",
+"opts": [
+"late",
+"lift",
+"eight",
+"height"
+],
+"ans": 3,
+"why": "'light' and 'height' rhyme. Both end in the sound 'ite'. 'Eight' has the same letters but a different sound."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Same meaning",
+"text": "Which word means the SAME as 'correct'?",
+"opts": [
+"round",
+"wrong",
+"right",
+"rough"
+],
+"ans": 2,
+"why": "'correct' and 'right' mean nearly the same. Both mean there is no mistake."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"tram",
+"train",
+"truck",
+"road"
+],
+"ans": 3,
+"why": "Train, truck and tram are vehicles: they move and carry people or things. A road does not move; vehicles travel along it."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Same meaning",
+"text": "Which word means the SAME as 'assist'?",
+"opts": [
+"annoy",
+"delay",
+"watch",
+"help"
+],
+"ans": 3,
+"why": "'assist' and 'help' mean nearly the same. Both mean to make a job easier for someone."
+},
+{
+"world": "Word Castle",
+"level": 3,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"Neptune",
+"Saturn",
+"Moon",
+"Mercury"
+],
+"ans": 2,
+"why": "Saturn, Mercury and Neptune are planets that go around the Sun. The Moon goes around the Earth, so it is not a planet."
+}
+]
