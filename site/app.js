@@ -55,8 +55,7 @@ function finish(box) {
       fr.querySelectorAll('button').forEach(x => x.disabled = true);
       if (!window.FORM_ENDPOINT) { thanks.textContent = 'Thank you. Feedback is not switched on yet, so nothing was saved.'; return; }
       try {
-        const r = await fetch(window.FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({feedback: v, band, right: n, of: set.length})});
-        if (!r.ok) throw 0; thanks.textContent = 'Thank you. That helps us set the right level.';
+        if (!(await send('ThinkSheet demo feedback', {feedback: v, band, right: n, of: set.length}))) throw 0; thanks.textContent = 'Thank you. That helps us set the right level.';
       } catch { thanks.textContent = 'That did not go through. Please try again later.'; fr.querySelectorAll('button').forEach(x => x.disabled = false); }
     };
     fr.append(b);
@@ -67,6 +66,12 @@ function finish(box) {
 fetch('demo.json').then(r => r.json()).then(d => { bank = d; newSet(); })
   .catch(() => { $('#demo').replaceChildren(el('p', 'note', 'The demo could not load. Reload the page and try again.')); });
 
+// Sends one message to the form service in config.js; true only if the service says it accepted it.
+async function send(subject, data) {
+  const r = await fetch(window.FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify({access_key: window.FORM_KEY, subject, ...data})});
+  return r.ok && (await r.json()).success === true;
+}
+
 // Interest form. Sends nothing until FORM_ENDPOINT is set in config.js.
 const form = $('#join-form'), msg = $('#joinmsg');
 form.addEventListener('submit', async e => {
@@ -76,7 +81,6 @@ form.addEventListener('submit', async e => {
   if (!form.consent.checked) { msg.textContent = 'Please confirm you are the parent or guardian.'; form.consent.focus(); return; }
   if (!window.FORM_ENDPOINT) { msg.textContent = 'Sign-up is not open yet, so nothing was saved. Please check back soon.'; return; }
   try {
-    const r = await fetch(window.FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: em, band: form.band.value})});
-    if (!r.ok) throw 0; form.reset(); msg.textContent = 'Thank you. We will email you when it opens.';
+    if (!(await send('ThinkSheet early access sign-up', {email: em, band: form.band.value}))) throw 0; form.reset(); msg.textContent = 'Thank you. We will email you when it opens.';
   } catch { msg.textContent = 'That did not go through. Please try again in a minute.'; }
 });
