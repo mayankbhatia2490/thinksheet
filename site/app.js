@@ -1,21 +1,21 @@
 // ThinkSheet public site: 3-question demo + interest form. Nothing here stores or sends any answer or personal data.
-const LABEL = {'Number Galaxy': 'Numbers', 'Detective Island': 'Logic', 'Word Castle': 'Words'};
+const LABEL = {'Number Galaxy': 'Numbers', 'Detective Island': 'Logic', 'Word Castle': 'Words', 'Picture Park': 'Pictures'};
 const $ = s => document.querySelector(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 let bank = [], band = '6-7', set = [], i = 0, score = [];
 
 const pick = (w, lv) => { const p = bank.filter(q => q.world === w && q.level === lv); return p[Math.floor(Math.random() * p.length)]; };
-const levels = b => b === '6-7' ? [1, 1, 1] : [2, 2, 3];
+// Ages 4-5 get picture puzzles (Level 0) in place of Logic, which needs picture answers the demo cannot show.
+const plan = b => b === '4-5' ? [['Number Galaxy', 0], ['Picture Park', 0], ['Word Castle', 0]] : b === '6-7' ? [['Number Galaxy', 1], ['Detective Island', 1], ['Word Castle', 1]] : [['Number Galaxy', 2], ['Detective Island', 2], ['Word Castle', 3]];
 
 function newSet() {
-  const lv = levels(band);
-  set = Object.keys(LABEL).map((w, k) => pick(w, lv[k])).filter(Boolean); i = 0; score = []; draw();
+  set = plan(band).map(([w, lv]) => pick(w, lv)).filter(Boolean); i = 0; score = []; draw();
 }
 
 function draw() {
   const box = $('#demo'); box.replaceChildren();
   const tabs = el('div', 'tabs'); tabs.append(el('span', '', 'Age:'));
-  for (const b of ['6-7', '8-10']) { const x = el('button', '', b.replace('-', '–')); x.type = 'button'; x.setAttribute('aria-pressed', b === band); x.onclick = () => { band = b; newSet(); }; tabs.append(x); }
+  for (const b of ['4-5', '6-7', '8-10']) { const x = el('button', '', b.replace('-', '–')); x.type = 'button'; x.setAttribute('aria-pressed', b === band); x.onclick = () => { band = b; newSet(); }; tabs.append(x); }
   box.append(tabs);
   if (i >= set.length) return finish(box);
   const q = set[i], dots = el('div', 'dots'); dots.setAttribute('aria-hidden', 'true');
@@ -35,7 +35,9 @@ function draw() {
     };
     li.append(b); ul.append(li);
   });
-  box.append(dots, meta, h, ul, fb);
+  if (q.img) { const im = el('img', 'pic'); im.src = q.img; im.alt = 'Picture for this puzzle'; box.append(dots, meta, h, im, ul, fb); }
+  else box.append(dots, meta, h, ul, fb);
+  if (band === '4-5') box.append(el('p', 'hint', 'For ages 4 to 5, a grown-up reads the puzzle aloud.'));
 }
 
 function finish(box) {

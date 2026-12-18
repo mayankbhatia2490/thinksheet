@@ -1510,5 +1510,531 @@
 ],
 "ans": 2,
 "why": "Saturn, Mercury and Neptune are planets that go around the Sun. The Moon goes around the Earth, so it is not a planet."
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"6",
+"8",
+"7",
+"9"
+],
+"ans": 3,
+"why": "7 + 2 = 9.",
+"img": "img/e9092fed91.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"11",
+"8",
+"13",
+"12"
+],
+"ans": 0,
+"why": "7 + 4 = 11.",
+"img": "img/007d9ca06a.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"8",
+"9",
+"7",
+"10"
+],
+"ans": 2,
+"why": "5 + 2 = 7.",
+"img": "img/3f6908879e.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"11",
+"9",
+"10",
+"8"
+],
+"ans": 3,
+"why": "5 + 3 = 8.",
+"img": "img/3760f12bef.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"10",
+"11",
+"12",
+"13"
+],
+"ans": 0,
+"why": "8 + 2 = 10.",
+"img": "img/1c6158d50e.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"11",
+"10",
+"12",
+"13"
+],
+"ans": 1,
+"why": "8 + 2 = 10.",
+"img": "img/1c6158d50e.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"10",
+"7",
+"8",
+"9"
+],
+"ans": 1,
+"why": "3 + 4 = 7.",
+"img": "img/8a3feb2ebc.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "How many more",
+"text": "How many more lemons than elephants are there?",
+"opts": [
+"7",
+"2",
+"4",
+"3"
+],
+"ans": 2,
+"why": "Match them one to one. The ones left without a partner are the difference: 5 - 1 = 4.",
+"img": "img/01968efd84.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"11, 19, 21",
+"12, 38, 44",
+"28, 36, 42",
+"12, 14, 36"
+],
+"ans": 0,
+"why": "The other groups are all even numbers; 11, 19, 21 is not. Check the last digit: even numbers end in 0, 2, 4, 6 or 8."
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Odd",
+"text": "Find the odd one out",
+"opts": [
+"10, 30, 40",
+"10, 20, 40",
+"20, 30, 40",
+"19, 23, 35"
+],
+"ans": 3,
+"why": "The other groups are all multiples of 10; 19, 23, 35 is not. Check the last digit: multiples of 10 end in 0."
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"11",
+"12",
+"9",
+"13"
+],
+"ans": 0,
+"why": "7 + 4 = 11.",
+"img": "img/007d9ca06a.png"
+},
+{
+"world": "Number Galaxy",
+"level": 0,
+"kind": "Objects",
+"text": "How many apples are there in all?",
+"opts": [
+"8",
+"11",
+"10",
+"9"
+],
+"ans": 0,
+"why": "6 + 2 = 8.",
+"img": "img/4b9178e508.png"
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "Rhymes",
+"text": "Which word RHYMES with 'sun'?",
+"opts": [
+"bun",
+"sit",
+"bin",
+"sad"
+],
+"ans": 0,
+"why": "'sun' and 'bun' rhyme. Both end in the sound 'un'."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"lassi",
+"tea",
+"milk",
+"bread"
+],
+"ans": 3,
+"why": "Tea, lassi and milk are liquids: you drink or sip them. Bread is solid food that you chew."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"nose",
+"hand",
+"shoe",
+"ear"
+],
+"ans": 2,
+"why": "Hand, nose and ear are parts of your body. A shoe is something you wear, not a part of you."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "ABC order",
+"text": "Which word comes FIRST in a dictionary?",
+"opts": [
+"lion",
+"dog",
+"kite",
+"fish"
+],
+"ans": 1,
+"why": "In ABC order: dog, fish, kite, lion. Look at 'dog' and 'fish': 'd' comes before 'f' in the alphabet."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"chair",
+"cat",
+"hen",
+"pig"
+],
+"ans": 0,
+"why": "Hen, cat and pig are animals: they are alive, they eat and they move. A chair is not alive."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "ABC order",
+"text": "Which word comes FIRST in a dictionary?",
+"opts": [
+"lion",
+"jug",
+"egg",
+"hat"
+],
+"ans": 2,
+"why": "In ABC order: egg, hat, jug, lion. Look at 'egg' and 'hat': 'e' comes before 'h' in the alphabet."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "Odd word",
+"text": "Which word does NOT belong with the others?",
+"opts": [
+"apple",
+"red",
+"green",
+"pink"
+],
+"ans": 0,
+"why": "Pink, green and red are names of colours. An apple is a fruit: it has a colour, but it is not a colour."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "ABC order",
+"text": "Which word comes FIRST in a dictionary?",
+"opts": [
+"dog",
+"lion",
+"cat",
+"apple"
+],
+"ans": 3,
+"why": "In ABC order: apple, cat, dog, lion. Look at 'apple' and 'cat': 'a' comes before 'c' in the alphabet."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "ABC order",
+"text": "Which word comes FIRST in a dictionary?",
+"opts": [
+"dog",
+"ball",
+"goat",
+"lion"
+],
+"ans": 1,
+"why": "In ABC order: ball, dog, goat, lion. Look at 'ball' and 'dog': 'b' comes before 'd' in the alphabet."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "Rhymes",
+"text": "Which word RHYMES with 'tree'?",
+"opts": [
+"toy",
+"bee",
+"try",
+"two"
+],
+"ans": 1,
+"why": "'tree' and 'bee' rhyme. Both end in the sound 'ee'."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "ABC order",
+"text": "Which word comes FIRST in a dictionary?",
+"opts": [
+"lion",
+"jug",
+"dog",
+"ink"
+],
+"ans": 2,
+"why": "In ABC order: dog, ink, jug, lion. Look at 'dog' and 'ink': 'd' comes before 'i' in the alphabet."
+},
+{
+"world": "Word Castle",
+"level": 0,
+"kind": "Rhymes",
+"text": "Which word RHYMES with 'cat'?",
+"opts": [
+"hat",
+"cup",
+"car",
+"dog"
+],
+"ans": 0,
+"why": "'cat' and 'hat' rhyme. Both end in the sound 'at'."
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count the pictures",
+"text": "How many cows are there in the picture?",
+"opts": [
+"4",
+"7",
+"8",
+"5"
+],
+"ans": 0,
+"why": "Count each one carefully: there are 4 cows.",
+"img": "img/1565682b7d.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count",
+"text": "Count the number of triangles in the figure.",
+"opts": [
+"7",
+"6",
+"8",
+"4"
+],
+"ans": 3,
+"why": "There are 4 triangles.",
+"img": "img/fcf435de08.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count",
+"text": "Count the number of squares in the figure.",
+"opts": [
+"6",
+"7",
+"4",
+"10"
+],
+"ans": 0,
+"why": "There are 6 squares.",
+"img": "img/930719edc0.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count",
+"text": "Count the number of squares in the figure.",
+"opts": [
+"6",
+"4",
+"7",
+"5"
+],
+"ans": 2,
+"why": "There are 7 squares.",
+"img": "img/7c62411a1e.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count the pictures",
+"text": "How many balloons are there in the picture?",
+"opts": [
+"7",
+"6",
+"10",
+"8"
+],
+"ans": 1,
+"why": "Count each one carefully: there are 6 balloons.",
+"img": "img/af1b849989.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count the pictures",
+"text": "How many trees are there in the picture?",
+"opts": [
+"4",
+"7",
+"6",
+"2"
+],
+"ans": 2,
+"why": "Count each one carefully: there are 6 trees.",
+"img": "img/76546735fa.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count the pictures",
+"text": "How many cows are there in the picture?",
+"opts": [
+"5",
+"6",
+"4",
+"7"
+],
+"ans": 2,
+"why": "Count each one carefully: there are 4 cows.",
+"img": "img/e4ca3e92c4.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count",
+"text": "Count the number of circles in the figure.",
+"opts": [
+"10",
+"7",
+"8",
+"9"
+],
+"ans": 1,
+"why": "There are 7 circles.",
+"img": "img/e7f73b51ea.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count the pictures",
+"text": "How many horses are there in the picture?",
+"opts": [
+"5",
+"1",
+"3",
+"4"
+],
+"ans": 3,
+"why": "Count each one carefully: there are 4 horses.",
+"img": "img/860cae7529.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count",
+"text": "Count the number of circles in the figure.",
+"opts": [
+"7",
+"2",
+"5",
+"6"
+],
+"ans": 2,
+"why": "There are 5 circles.",
+"img": "img/c552604812.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count the pictures",
+"text": "How many cats are there in the picture?",
+"opts": [
+"7",
+"5",
+"6",
+"3"
+],
+"ans": 0,
+"why": "Count each one carefully: there are 7 cats.",
+"img": "img/c7074a60dc.png"
+},
+{
+"world": "Picture Park",
+"level": 0,
+"kind": "Count",
+"text": "Count the number of squares in the figure.",
+"opts": [
+"9",
+"7",
+"10",
+"6"
+],
+"ans": 3,
+"why": "There are 6 squares.",
+"img": "img/508a08c1c5.png"
 }
 ]

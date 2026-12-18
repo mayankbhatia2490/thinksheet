@@ -15,6 +15,7 @@ header.top{padding:1rem 0}
 header.top .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between}
 .logo{font:800 1.4rem "Trebuchet MS",sans-serif;text-decoration:none;color:var(--ink)}
 .logo b{background:var(--sun);padding:0 .3em;border-radius:6px;margin-right:.1em}
+nav{display:flex;flex-wrap:wrap;row-gap:.3rem}
 nav a{margin-right:1.1rem;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
 nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--sun)}
 .hero{padding:2rem 0 3.5rem}
@@ -81,3 +82,5 @@ footer{padding:2.5rem 0 3rem;border-top:2px solid var(--ink);background:#fff;fon
 footer .wrap{display:grid;gap:.6rem}
 .doc{padding:2rem 0 4rem}.doc h2{margin-top:1.8em;font-size:1.4rem}.doc p,.doc li{max-width:68ch}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.pic{display:block;max-width:100%;height:auto;margin:0 0 1rem 1.4rem}.hint{color:#555;font-size:.9rem;margin:.8rem 0 0 1.4rem}

@@ -630,7 +630,7 @@ function quiz(names){m.innerHTML='';const c=E('div','card');c.append(E('h2','','
   if(x.age<=5)out.append(E('p','','Ages 4 and 5: sit beside your child. Level 0 is made for this age: short questions, mostly pictures. Verbal and Feelings still need a grown-up to read, and the Read to me button reads each question aloud.'))};
  const back=E('button','','Back');back.onclick=loginPage;c.append(go,out,back);m.append(c)}
 async function family(){const all=await api('/api/family-report');m.innerHTML='';const c=E('div','card scroll');c.append(E('h2','','Compare the children'),
-  table(['Skill',...all.map(k=>`${k.name} (${k.age})`)],[...new Set(all.flatMap(k=>k.skills.map(x=>x.skill)))].map(s=>[LOOK[s][1],...all.map(k=>{const x=k.skills.find(y=>y.skill==s);return!x||!x.answers?'Not tried':x.answers<10?`Too few answers (${x.answers})`:`Level ${x.level}: ${x.pct}% right`})])),
+  table(['Skill',...all.map(k=>`${k.name} (${k.age})`)],[...new Set(all.flatMap(k=>k.skills.map(x=>x.skill)))].map(s=>[LOOK[s][1],...all.map(k=>{const x=k.skills.find(y=>y.skill==s);return!x||!x.answers?'Not tried':x.answers<10?`Too few answers (${x.answers})`:`${x.level==null?'Free practice':'Level '+x.level}: ${x.pct}% right`})])),
   E('p','','Children of different ages start at different levels. Compare each child with their own past rather than with each other.'));
  const back=E('button','','Back');back.onclick=()=>loginPage();c.append(back);m.append(c,...all.map(profileCard))}
 function radar(skills){const a=skills.filter(x=>x.skill!='Mixed'),got=x=>x.answers>=10;
